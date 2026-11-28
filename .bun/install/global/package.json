@@ -1,7 +1,5 @@
 {
   "dependencies": {
-    "@github/copilot": "1.0.114",
-    "@google/gemini-cli": "0.68.0",
     "@openai/codex": "0.170.0",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "ccstatusline": "2.2.34",
