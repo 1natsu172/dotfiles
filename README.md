@@ -290,9 +290,8 @@ Authorization ヘッダへの注入（Claude Code の headersHelper 経由）も
 |---|---|---|
 | Claude Code | `~/.claude/CLAUDE.md` | `dotfiles/CLAUDE.md` |
 | Codex | `~/.codex/AGENTS.md` | `dotfiles/AGENTS.md`（実態はsymlink） |
-| Gemini CLI | `~/.gemini/GEMINI.md` | （repo 用は持たない） |
 
-- 作業ルールの本体は `.claude/CLAUDE.md` の1箇所だけ。Codex と Gemini の global はそこを参照するだけの薄いファイルにしてある
+- 作業ルールの本体は `.claude/CLAUDE.md` の1箇所だけ。Codex の global はそこを参照するだけの薄いファイルにしてある
 - Claude Code は `AGENTS.md` を読まず、AGENTS.md 系のツールは `CLAUDE.md` を読まない。そのため `AGENTS.md` を `CLAUDE.md` への symlink にして、どちらのツールにも同じ index が渡るようにしている
 
 #### Agent Skills

@@ -51,8 +51,6 @@ Brewfile.lock.json
 !.agents/skills/herdr/SKILL.md
 
 .gemini/*
-!.gemini/GEMINI.md
-!.gemini/settings.json
 
 # Codex: auth.json / sessions / sqlite 等は機械固有の state なので追跡しない
 .codex/*
