@@ -184,6 +184,11 @@
             "type": "command",
             "command": "bash '/Users/1natsu/.claude/hooks/herdr-agent-state.sh' session",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "[ -n \"$CLAUDE_ENV_FILE\" ] && ! grep -qF 'mise hook-env' \"$CLAUDE_ENV_FILE\" 2>/dev/null && printf '%s\\n' 'if [ -n \"${ZSH_VERSION:-}\" ]; then eval \"$(/opt/homebrew/bin/mise hook-env -s zsh)\"; elif [ -n \"${BASH_VERSION:-}\" ]; then eval \"$(/opt/homebrew/bin/mise hook-env -s bash)\"; fi' >> \"$CLAUDE_ENV_FILE\"; true",
+            "timeout": 10
           }
         ]
       },
@@ -351,7 +356,7 @@
         "~/.gnupg",
         "~/.npm/_cacache",
         "~/dotfiles/.bun/install/cache",
-        "~/.local/state/mise/trusted-configs",
+        "~/.local/state/mise",
         "~/Library/Caches/mise"
       ],
       "denyWrite": [

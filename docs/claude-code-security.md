@@ -158,7 +158,7 @@ hunk はローカルのデーモンと通信する。sandbox は localhost へ�
 |---|---|
 | `~/.npm/_cacache` | npm の cache。`~/.npm/_logs` は既定で許可されている |
 | `~/dotfiles/.bun/install/cache` | bun の cache と install の一時領域。`~/.bun` は symlink なので実体パスで書く（`D6`） |
-| `~/.local/state/mise/trusted-configs` | mise の config の信頼状態 |
+| `~/.local/state/mise` | mise の trusted-configs・tracked-configs 等の state |
 | `~/Library/Caches/mise` | mise の cache |
 | `~/.gnupg` | 署名の検証が trustdb のロックで書き込む |
 

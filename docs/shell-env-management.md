@@ -38,6 +38,14 @@ Antigravity 2.0（デスクトップアプリ）のコマンド実行は `/bin/z
 - Antigravity 2.0 の Terminal Sandbox は workspace とシステム領域以外を遮断する。必要な Global Permissions の一覧は [README.md の「Antigravity 2.0」](../README.md#antigravity-20) を参照（設定先の `~/.gemini/config/config.json` はアプリが自動書き換えするため `.gemini/*` ごと追跡対象外にしている）
 - `agy-cli`（Antigravity CLI）は現在未導入。導入する場合、CLI 固有設定は `~/.gemini/antigravity-cli/settings.json` に分かれるが、`~/.gemini/config/config.json` は Shared スコープとして読み込まれる
 
+### Claude Code
+
+Claude Code は起動時に `~/.zshrc` の shell snapshot を作るが、そのままでは `cd` や worktree 移動後に project の `mise.toml` と `[env]` へ追従しない。`.claude/settings.json` の `SessionStart` hook（`matcher: "*"`）から `$CLAUDE_ENV_FILE` に `mise hook-env` を 1 行追記し、Bash tool の実行ごとに cwd のツール版と `[env]` を更新する。
+
+- 追記するコマンドは `ZSH_VERSION` / `BASH_VERSION` で `-s zsh` / `-s bash` を自動判別し、`/opt/homebrew/bin/mise` を絶対パスで呼ぶ
+- 同一セッション内の再発火（`resume` / `compact` 等）で重複追記しないよう `grep -qF 'mise hook-env'` で冪等化している
+- sandbox 内で `hook-env` が `tracked-configs` を更新できるよう、`.claude/settings.json` の `sandbox.filesystem.allowWrite` に `~/.local/state/mise` を許可している（[claude-code-security.md](./claude-code-security.md)）
+
 ## 診断
 
 環境変数を落とした login shell の PATH が、いまの設定が出力する PATH になる。ここに無いのにペインにだけあるものは、herdr などが引き継いだ古い値。
@@ -50,5 +58,5 @@ for p in $PATH; test -d $p; or echo "missing: $p"; end   # 存在しないエン
 
 - 設定から消したのに残るなら herdr を疑う（[herdr-session-lifecycle.md](./herdr-session-lifecycle.md)）
 - universal variable は config.fish から消しても残る。`set -U --erase <name>` で消す
-- Claude Code は起動時の shell snapshot を使うので、設定を変えたら再起動する
+- Claude Code は起動時に `~/.zshrc` の shell snapshot を作るため、`.zshrc` や fnox ラッパーを変えたら再起動する（`mise.toml` と `[env]` の変化は `SessionStart` hook の `mise hook-env` でコマンドごとに追従する）
 - `/usr/libexec/java_home` は sandbox 内では JVM を検出できず `Unable to locate a Java Runtime` を返す。sandbox 外で確かめる
