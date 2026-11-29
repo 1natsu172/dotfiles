@@ -133,6 +133,22 @@ https://memo.yammer.jp/posts/pdef を使って再構成するのもいいかも�
 * tailscale
   * 公式ネイティブインストーラでインストールする
 
+##### Antigravity 2.0
+
+Terminal Sandbox 内で mise 管理のツールと `.zshenv` を読むため、**Settings > General > Global Permissions** の **Allow** に以下を追加する（設定は `~/.gemini/config/config.json` に保存される。`.gemini/*` は追跡対象外）。
+
+```text
+read_file(/Users/1natsu/.local/share/mise)
+read_file(/Users/1natsu/.config/mise)
+read_file(/Users/1natsu/dotfiles/.config/mise)
+read_file(/Users/1natsu/.zshenv)
+read_file(/Users/1natsu/dotfiles/.zshenv)
+write_file(/Users/1natsu/.local/state/mise)
+write_file(/Users/1natsu/Library/Caches/mise)
+```
+
+将来 `agy-cli`（Antigravity CLI）を導入する場合、CLI 固有の設定先は `~/.gemini/antigravity-cli/settings.json` だが、`~/.gemini/config/config.json` のルールは Shared スコープとして引き継がれる。
+
 
 ### シェルのデフォルトを変更する
 

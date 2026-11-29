@@ -24,6 +24,20 @@ Homebrew の mise は `/opt/homebrew/share/fish/vendor_conf.d/mise-activate.fish
 fish --profile-startup /tmp/p.log -lc true; grep -i mise /tmp/p.log
 ```
 
+## AI エージェントの非対話シェル
+
+AI エージェントがコマンドを実行する非対話シェルは `.zshrc` を読まないため、対話シェル向けの `mise activate` だけでは project ごとのツール版や `[env]` が追従しない。エージェントごとの起動経路に合わせて解決する（一次情報: [mise: Coding agents](https://mise.jdx.dev/agents.html)）。
+
+### Antigravity 2.0
+
+Antigravity 2.0（デスクトップアプリ）のコマンド実行は `/bin/zsh` の non-login・non-interactive（`rcs=ON`）で動く。ログインシェルが fish のためアプリ起動時の環境スナップショットは fish 由来になり、グローバル版の `installs/` が `shims` より前方に固定される。`.zprofile` は login shell でしか読まれず、`.zshrc` は対話シェルでしか読まれないため、毎コマンドで読まれる `.zshenv` を使う。
+
+- `ANTIGRAVITY_AGENT` と非対話シェル（`! -o interactive`）に限定して `mise hook-env -s zsh` を実行する。通常の `zsh` スクリプトや対話シェル、ログイン時の `/etc/zprofile`（`path_helper`）には干渉しない
+- 親 fish 由来の `__MISE_DIFF` を剥がして cwd のツール版と `[env]`（`JAVA_HOME`・`GOROOT`・`GOBIN`・`_.path`）に差し替え、`MISE_SHELL=zsh` に揃える
+- `~/.config/mise/config.toml` の読み取り可否（`-r`）をガードに置く。sandbox で config が遮断されたまま `hook-env` が走ると、継承済みのグローバル環境変数を `unset` してしまうため
+- Antigravity 2.0 の Terminal Sandbox は workspace とシステム領域以外を遮断する。必要な Global Permissions の一覧は [README.md の「Antigravity 2.0」](../README.md#antigravity-20) を参照（設定先の `~/.gemini/config/config.json` はアプリが自動書き換えするため `.gemini/*` ごと追跡対象外にしている）
+- `agy-cli`（Antigravity CLI）は現在未導入。導入する場合、CLI 固有設定は `~/.gemini/antigravity-cli/settings.json` に分かれるが、`~/.gemini/config/config.json` は Shared スコープとして読み込まれる
+
 ## 診断
 
 環境変数を落とした login shell の PATH が、いまの設定が出力する PATH になる。ここに無いのにペインにだけあるものは、herdr などが引き継いだ古い値。
