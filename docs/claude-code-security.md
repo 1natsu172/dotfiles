@@ -45,7 +45,7 @@
 |--------|-----|--------|
 | A. read も write も禁止 | `~/.ssh` `~/.aws` `~/.kube` `~/.gnupg/private-keys-v1.d` `~/dotfiles/.config/{gh,op,1Password}` | `Read(~/dir/**)` と `Edit(~/dir/**)`。sandbox の `denyRead` / `denyWrite` にも並べる |
 | B. 公開 dotfile | `~/dotfiles/.gitconfig` `~/dotfiles/.npmrc` | `Edit(...)` だけ。sandbox の `denyWrite` にも並べる |
-| C. 改ざん防止 | `~/dotfiles/{.bashrc,.zshrc,.zshenv}` `~/dotfiles/.config/fish` gpg の conf | `Edit(...)`。sandbox の `denyWrite` にも並べる |
+| C. 改ざん防止 | `~/dotfiles/{.bashrc,.zshrc,.zshenv,.zprofile}` `~/dotfiles/.config/fish` gpg の conf | `Edit(...)`。sandbox の `denyWrite` にも並べる |
 | D. どこにあっても read も write も禁止 | `*.pem` `*.key` `id_rsa` など秘密鍵 | `Read(//**/X)` と `Edit(//**/X)` |
 | E. どこにあっても write を禁止 | `.env` `.env.*` `secrets/**` `*secret*` `*credential*` `*auth*.{json,toml,yaml,yml}` | `Edit(//**/X)` |
 | F. ツールの認証ファイル | `~/dotfiles/.codex/auth.json` `~/dotfiles/.config/{gh,op}` | E に加えて `Read(...)`。`sandbox.credentials.files` は使わない |

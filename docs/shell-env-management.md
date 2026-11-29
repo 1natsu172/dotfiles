@@ -14,7 +14,7 @@ PATH の追加とシェルに依存しない環境変数は `.config/mise/config
 ## brew shellenv
 
 - シェル名（`zsh` / `bash` / `fish`）を必ず渡す。引数が無いと `$SHELL` で構文を決めるので、実行中のシェルと違えば別の構文が流れ込む
-- zsh では `.zprofile` ではなく `.zshrc` に置く。`.zprofile` は login shell でしか読まれない。Homebrew のインストーラは `.zprofile` を案内してくるが従わない
+- zsh では `.zprofile` と `.zshrc` の両方に置く。non-interactive の login shell（Codex の `/bin/zsh -lc` 等）は `/etc/zprofile` の `path_helper` で `PATH` が再整列されたあと `.zprofile` だけを読み、非ログインの対話シェルは `.zshrc` だけを読むため
 
 ## fish の mise は二重に activate されうる
 
@@ -45,6 +45,15 @@ Claude Code は起動時に `~/.zshrc` の shell snapshot を作るが、その�
 - 追記するコマンドは `ZSH_VERSION` / `BASH_VERSION` で `-s zsh` / `-s bash` を自動判別し、`/opt/homebrew/bin/mise` を絶対パスで呼ぶ
 - 同一セッション内の再発火（`resume` / `compact` 等）で重複追記しないよう `grep -qF 'mise hook-env'` で冪等化している
 - sandbox 内で `hook-env` が `tracked-configs` を更新できるよう、`.claude/settings.json` の `sandbox.filesystem.allowWrite` に `~/.local/state/mise` を許可している（[claude-code-security.md](./claude-code-security.md)）
+
+### Codex
+
+macOS でログインシェルが fish の環境では、Codex は fish をコマンド実行シェルとして扱わず `/bin/zsh` へフォールバックする。通常経路とフォールバック経路の 2 段で動く。
+
+- 通常経路（`shell_snapshot` 有効、既定）: スレッド開始時に `~/.zshrc` を読み込んでスナップショットを作るため、`mise activate zsh` により `_.path`・`installs/` 実体パス・`[env]` がそのまま効く
+- フォールバック経路（`--disable shell_snapshot` やスナップショット非経由の `/bin/zsh -lc`）: `/etc/zprofile` の `path_helper` で `PATH` が再整列され `.zshrc` が読まれないため、`.zprofile` で `brew shellenv zsh` の直後に `mise activate zsh --shims` を実行する
+- `.zprofile` の `mise activate zsh --shims` は `! -o interactive` に限定している。対話ログインシェルでは後続の `.zshrc` が `mise activate zsh` で実体パスを展開するため
+- フォールバック経路（shims）ではシェル本体（`echo "$FOO"` 等）に project の `[env]` が載らず、cwd に設定の無いツールは `No version is set for shim` になりうる（[mise: Shims](https://mise.jdx.dev/dev-tools/shims.html)）
 
 ## 診断
 
