@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "github-issues-readonly": {
+      "args": [
+        "mcp-github",
+        "https://api.githubcopilot.com/mcp/x/issues/readonly",
+        "GITHUB_MCP_TOKEN"
+      ],
+      "command": "/Users/1natsu/dotfiles/bin/fnox-mcp-bridge",
+      "disabled": true
+    },
+    "github-repos-readonly": {
+      "args": [
+        "mcp-github",
+        "https://api.githubcopilot.com/mcp/x/repos/readonly",
+        "GITHUB_MCP_TOKEN"
+      ],
+      "command": "/Users/1natsu/dotfiles/bin/fnox-mcp-bridge",
+      "disabled": true
+    }
+  }
+}

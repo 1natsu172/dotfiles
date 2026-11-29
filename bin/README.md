@@ -15,6 +15,7 @@ bin/
 ├── credential-helper.sh           # git の credential helper（sandbox 下の store を no-op 化）
 ├── install-fnox-shell-wrappers    # fnox シェル関数ラッパーの生成（冪等）
 ├── fnox-wrappers.sh               # ↑の生成物。PM を `fnox exec` で包む POSIX 関数
+├── fnox-mcp-bridge                # remote(HTTP) MCP を `fnox proxy run` 経由で stdio 起動するランチャー
 ├── parallel-video-download        # → video-utils/ への symlink
 ├── setup-scripts/
 │   └── subtree-manager.sh         # Git subtree の設定駆動管理
@@ -57,9 +58,7 @@ macOS 同梱の `/bin/bash` は 3.2 固定なので、Brewfile で bash 5 を入
 
 **bash 3.2 互換を維持する（PATH が不定、または bash 5 より前に走る経路）**
 
-- `claude-utils/` 配下: Claude Code の hooks と `headersHelper`。`settings.json` /
-  `.mcp.json` から絶対パスで起動されるため、PATH は Claude Code のプロセス次第になる。
-  GUI から起動された場合は `/usr/bin:/bin` だけになり `/bin/bash` に落ちる
+- `claude-utils/` 配下・`fnox-mcp-bridge`: AI エージェント（Claude Code / Antigravity / Codex）の hooks・`headersHelper`・MCP ランチャー。設定ファイルから絶対パスで起動されるため、PATH は呼び出し元プロセス次第になる。GUI から起動された場合は `/usr/bin:/bin` だけになり `/bin/bash` に落ちる
 - `credential-helper.sh`: git が呼ぶ。`#!/bin/sh` で POSIX の範囲に留める
 - `install-fnox-shell-wrappers` と repo ルートの `install.sh`: README のセットアップ手順で
   `brew bundle` より前に走る。新規マシンではまだ bash 5 が存在しない
@@ -173,8 +172,9 @@ keychain 書き込みを拒否して `fatal: failed to store:` を毎回吐く�
   `.config/fish/conf.d/fnox-wrappers.fish`（fish が自動 source）。hand-maintained な rc は触らない。
 - **fnox-wrappers.sh**: 上記の生成物。`npm() { fnox exec -- npm "$@"; }` 形式の POSIX 関数。
   `command <tool>` で bypass、版解決は mise に委譲。
+- **fnox-mcp-bridge**: Streamable HTTP な remote MCP を `fnox proxy run --sandbox` 経由で stdio 起動する汎用ランチャー（Antigravity / Codex 向け）。最小 PATH 補完と `mise which bun` での実体解決を行い、`node-scripts/src/mcp-stdio-http-bridge.ts` へ `exec` で繋ぐ。
 
-設計判断（PATH shim にしない理由・版解決・注入されない経路・障害時の回避）は
+設計判断（PATH shim にしない理由・版解決・注入されない経路・MCP プロキシの構成と追加手順・障害時の回避）は
 [docs/fnox-token-management.md](../docs/fnox-token-management.md) を参照。
 
 ## Claude Code 関連ツール

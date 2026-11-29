@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Streamable HTTP な remote MCP を `fnox proxy run` 経由で stdio 起動する汎用ランチャー。
+# Claude Code の headersHelper を持たないクライアント（Antigravity / Codex 等）でも、
+# 平文トークンをディスクや子プロセス env に置かずに remote MCP へ接続するための土台。
+#
+# Usage:
+#   fnox-mcp-bridge <proxy_name> <url> <secret_env> [header] [scheme]
+#     例) fnox-mcp-bridge mcp-github https://api.githubcopilot.com/mcp/x/repos/readonly GITHUB_MCP_TOKEN
+#         fnox-mcp-bridge mcp-example https://api.example.com/mcp EXAMPLE_TOKEN X-API-Key ''
+#
+# 背景・設定の追加手順は docs/fnox-token-management.md を参照。
+# GUI（Dock 等）起動時に /bin/bash (3.2) + 最小 PATH で呼ばれても動くよう bash 3.2 互換を保つ。
+set -euo pipefail
+
+export PATH="${HOME}/.local/share/mise/shims:/opt/homebrew/bin:/usr/bin:/bin"
+
+proxy_name="${1:?usage: fnox-mcp-bridge <proxy_name> <url> <secret_env> [header] [scheme]}"
+url="${2:?usage: fnox-mcp-bridge <proxy_name> <url> <secret_env> [header] [scheme]}"
+secret_env="${3:?usage: fnox-mcp-bridge <proxy_name> <url> <secret_env> [header] [scheme]}"
+header="${4:-Authorization}"
+scheme="${5-Bearer }" # 既定は 'Bearer '。'' を明示すると scheme 無し（生トークン）
+
+proxy_config="${HOME}/.config/fnox/proxy/${proxy_name}.toml"
+if [ ! -r "$proxy_config" ]; then
+	printf 'fnox-mcp-bridge: proxy config not readable: %s\n' "$proxy_config" >&2
+	exit 1
+fi
+
+bridge_script="${HOME}/dotfiles/node-scripts/src/mcp-stdio-http-bridge.ts"
+if [ ! -r "$bridge_script" ]; then
+	printf 'fnox-mcp-bridge: bridge script not readable: %s\n' "$bridge_script" >&2
+	exit 1
+fi
+
+# `fnox proxy run --sandbox` の内側で mise shim が走らないよう、事前に実体バイナリを解決する。
+if command -v mise >/dev/null 2>&1; then
+	bun_bin="$(mise which bun)"
+else
+	bun_bin="$(command -v bun)"
+fi
+
+exec fnox -c "$proxy_config" -P mcp proxy run -- \
+	"$bun_bin" "$bridge_script" "$url" "$secret_env" "$header" "$scheme"

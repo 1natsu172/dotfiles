@@ -1,0 +1,17 @@
+# Remote GitHub Copilot MCP (https://api.githubcopilot.com/mcp/...) 用の fnox proxy 設定。
+# fnox の [proxy] はトップレベル専用（profile 内に置けない）のため、サービス単位で別ファイルに分離している。
+# 使い方・設計は docs/fnox-token-management.md を参照。
+
+[audit]
+enabled = true
+
+[proxy]
+egress = "strict"
+sandbox = true
+
+[[proxy.rules]]
+secret = "GITHUB_MCP_TOKEN"
+domain = "api.githubcopilot.com"
+header = "authorization"
+methods = ["GET", "POST", "DELETE"]
+paths = ["/mcp/**"]

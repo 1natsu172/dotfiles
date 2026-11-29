@@ -135,7 +135,7 @@ https://memo.yammer.jp/posts/pdef を使って再構成するのもいいかも�
 
 ##### Antigravity 2.0
 
-Terminal Sandbox 内で mise 管理のツールと `.zshenv` を読むため、**Settings > General > Global Permissions** の **Allow** に以下を追加する（設定は `~/.gemini/config/config.json` に保存される。`.gemini/*` は追跡対象外）。
+Terminal Sandbox 内で mise 管理のツールと `.zshenv` を読むため、**Settings > General > Global Permissions** の **Allow** に以下を追加する（設定は `~/.gemini/config/config.json` に保存される。`config.json` は追跡対象外）。
 
 ```text
 read_file(/Users/1natsu/.local/share/mise)

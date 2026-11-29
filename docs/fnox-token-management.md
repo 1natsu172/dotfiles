@@ -54,24 +54,106 @@ token を親シェルの env に出さず、パッケージマネージャの子
 - pin されていて未インストールのツールは自動で入らない。`fnox exec` は mise の command-not-found を通らないので、手で `mise install` する。npm だけは node 同梱版が黙って使われる
 - npm の版は mise 既定の `aqua:npm/cli` で入るので、`mise install` に token は要らない。npm 本体は npmjs から取るので Takumi Guard を通らないが、公式の CLI を版固定で取るだけなので許容している
 
-## remote(HTTP) MCP への token 注入（headersHelper）
+## remote(HTTP) MCP への token 注入
 
-remote の MCP サーバは、Claude Code が `Authorization` ヘッダで token を送る。起動するコマンドが無いので `fnox exec` では包めず、env で渡すと claude 自体の env に token が載る。そこで Claude Code の `headersHelper` を使う。claude が接続時にスクリプトを実行し、stdout の JSON をヘッダに使う。起動経路（CLI / IDE / Dock）によらず動き、token は env に載らない。他の client には持ち込めないが、それは承知で選んだ。
+remote(HTTP) MCP サーバは起動するコマンドが無いため `fnox exec` では包めず、親環境の env に載せるとエージェント本体に token が露出する。クライアントの対応機能に応じて 2 方式を使い分ける。
 
-- スクリプトは `bin/claude-utils/mcp-auth-header.sh <SECRET_NAME> [header] [scheme]`。どのサーバがどの secret を使うかは `.mcp.json` の引数に書く。MCP が増えても設定を足すだけで済む
+| 対象クライアント | 方式 | 特徴 |
+|---|---|---|
+| Claude Code | `headersHelper`（`bin/claude-utils/mcp-auth-header.sh`） | 接続時にスクリプトが JSON ヘッダを返す。常駐プロセス無し |
+| Antigravity / Codex 等（動的ヘッダ非対応） | `fnox proxy` + stdio ブリッジ（`bin/fnox-mcp-bridge`） | ローカル stdio 経由で `fnox proxy run --sandbox` を噛ませる。クライアント非依存 |
+
+将来 Antigravity や Codex に動的ヘッダ機能が追加されたら、そちらへ置き換えられるようブリッジは薄い 1:1 構成に留めている。
+
+### 方式 1: Claude Code（headersHelper）
+
+Claude Code の `headersHelper` は接続時にスクリプトを実行し、stdout の JSON をヘッダに使う。起動経路（CLI / IDE / Dock）によらず動き、token は env に載らない。
+
+- スクリプトは `bin/claude-utils/mcp-auth-header.sh <SECRET_NAME> [header] [scheme]`。どのサーバがどの secret を使うかは `.mcp.json` の引数に書く
 - `fnox get <secret> --profile mcp` で 1 つだけ取得し、失敗したら非 0 で終わる。空の `Bearer ` を送って 401 になるのを避けるため
 - MCP の token は `mcp` profile に `env = false` で置く。default に置くと npm を打つたびに取得が走る
 - helper は `--no-defaults` を付けず、default の `OP_SA` を認証に使う。profile ごとに `OP_SA` を書き直さずに済む
 - helper は接続のたびに実行され、キャッシュされない。Dock から起動した claude の最小の PATH でも動くよう、スクリプト内で mise の shims と Homebrew を PATH に足している
 
+### 方式 2: Antigravity / Codex 等（`fnox proxy` + stdio ブリッジ）
+
+動的ヘッダ機能が無いクライアントでも、全クライアント共通の `stdio` 起動口（`command` + `args`）を使えば `fnox proxy run` を経由させられる。
+
+```text
+[Antigravity / Codex]
+   │  stdio（JSON-RPC）
+   ▼
+[bin/fnox-mcp-bridge] → exec fnox -c ~/.config/fnox/proxy/<name>.toml -P mcp proxy run
+   │  └─ [node-scripts/src/mcp-stdio-http-bridge.ts]（外部依存ゼロ・Bun 実行・Seatbelt 内）
+   │
+   │  HTTPS（許可ドメイン宛の送信時のみ fnox proxy がダミー→実 token へ差し替え）
+   ▼
+[Remote Streamable HTTP MCP]
+```
+
+- **実トークンが子プロセスの env にすら載らない**: ブリッジプロセスが受け取るのは `fnox_proxy_...` 形式の使い捨てプレースホルダだけ。`[[proxy.rules]]` に一致するドメイン・パス・メソッドの送信時にだけ `fnox proxy` が実値へ差し替える
+- **プロキシ設定をサービス単位で分離（`~/.config/fnox/proxy/*.toml`）**: `fnox` の `[proxy]` テーブルはトップレベル専用で `[profiles.mcp]` の中には書けない。`fnox -c <file>` はグローバルの `~/.config/fnox/config.toml`（provider / secrets 定義）を継承しつつ `[proxy]` だけを差し替えるため、サービスごとにファイルを分けることで「必要な 1 token だけを取得」「Egress を 1 ドメインに厳格固定（`egress = "strict"` + `sandbox = true`）」を両立する
+- **stderr の静粛化**: `[audit] enabled = true` + `sandbox = true` を設定することで、stdio MCP の通信中に余計なログが出ない
+- **最小 PATH と Seatbelt 対策**: `bin/fnox-mcp-bridge` 内で最小 PATH を補完し、`mise which bun` で実体バイナリを解決してから `exec fnox ...` を起動する（Seatbelt 内で mise shim を走らせない・`exec` でプロセス段数を増やさずクライアント終了時の `SIGTERM` を `fnox` へ直通させて孤児プロセスを防ぐ）
+- **常駐メモリとトグル運用**: 接続中は 1 サーバあたり約 50 MB（`fnox` ~30 MB + `bun` ~19 MB）を消費する。普段 `gh` CLI で足りる GitHub MCP などは既定で無効（Antigravity: `"disabled": true`、Codex: `enabled = false`）にしておき、必要なときだけ有効化する
+- **`[daemon]` は使わない**: fnox のインメモリキャッシュ daemon は同一ユーザーの別プロセスからも Unix ソケット経由でキャッシュ済みの値を取得でき、裏で常駐し続けるリスクもあるため無効のまま運用する
+
 ## 新しい秘匿情報を足す
 
+### 一般の秘匿情報（`fnox exec` 経由）
+
 1. 1Password の vault に値を置き、`op://<vault>/<item>/<field>` を控える
-2. config の `[secrets]` に `<NAME> = { provider = "op_personal_develop", value = "op://..." }` を足す
+2. `~/.config/fnox/config.toml` の `[secrets]` に `<NAME> = { provider = "op_personal_develop", value = "op://..." }` を足す
 3. 消費側で `${<NAME>}` を参照する。ラッパー経由のツールなら追加の設定は要らない。read を開けているファイルに平文を書かない
 4. 別の vault や service account が要るなら provider を足す。token の Keychain 登録は `echo "<token>" | fnox set <NAME> --provider keychain --global`
 
 `fnox set <NAME> --provider <p>` は Keychain への格納と同時に default の `[secrets]` にも `env = true` のエントリを書く。provider の認証鍵を入れるつもりで実行すると、その鍵が以後すべての `fnox exec` で注入される。不要ならその行を消すか `env = false` を付ける。
+
+### 新しい remote(HTTP) MCP とトークンを足す
+
+1. **トークンを登録する**（既存トークンを流用する別エンドポイントならスキップ）
+   - 1Password に値を置き、`op://<vault>/<item>/<field>` を控える
+   - `~/.config/fnox/config.toml` の `[profiles.mcp.secrets]` に `env = false` 付きで追加する（default `[secrets]` に置かない）:
+     ```toml
+     EXAMPLE_MCP_TOKEN = { provider = "op_personal_develop", value = "op://personal-develop/<item>/<field>", env = false }
+     ```
+2. **プロキシ設定ファイルを作る**（既存サービスの別パスで `paths` に収まるなら既存ファイルを流用）
+   - `dotfiles/.config/fnox/proxy/mcp-<service>.toml` を作成する（`.gitignore` で allowlist 済み）:
+     ```toml
+     [audit]
+     enabled = true
+
+     [proxy]
+     egress = "strict"
+     sandbox = true
+
+     [[proxy.rules]]
+     secret = "EXAMPLE_MCP_TOKEN"
+     domain = "api.example.com"
+     header = "authorization" # X-API-Key 等ならその小文字ヘッダ名
+     methods = ["GET", "POST", "DELETE"]
+     paths = ["/mcp/**"]
+     ```
+3. **クライアントへ登録する**
+   - 引数形式: `bin/fnox-mcp-bridge <proxy_name> <url> <secret_env> [header] [scheme]`
+   - `header` 既定は `Authorization`、`scheme` 既定は `'Bearer '`。生トークンを送るヘッダ（例: `X-API-Key`）なら第 4・第 5 引数に `"X-API-Key", ""` を渡す
+   - **Antigravity**（`~/.gemini/config/mcp_config.json`）:
+     ```json
+     "example": {
+       "command": "/Users/1natsu/dotfiles/bin/fnox-mcp-bridge",
+       "args": ["mcp-example", "https://api.example.com/mcp", "EXAMPLE_MCP_TOKEN"],
+       "disabled": true
+     }
+     ```
+   - **Codex**（`~/.codex/config.toml`）:
+     ```toml
+     [mcp_servers.example]
+     command = "/Users/1natsu/dotfiles/bin/fnox-mcp-bridge"
+     args = ["mcp-example", "https://api.example.com/mcp", "EXAMPLE_MCP_TOKEN"]
+     enabled = false
+     ```
+   - **Claude Code**（`dotfiles/.mcp.json`）: `headersHelper` に `$HOME/dotfiles/bin/claude-utils/mcp-auth-header.sh EXAMPLE_MCP_TOKEN` を設定する（必要なら `[header] [scheme]` を後ろに足す）
+4. **疎通確認**: `fnox -c ~/.config/fnox/proxy/mcp-<service>.toml -P mcp proxy rules` でルールを確認し、対象クライアントで一時有効化してツール一覧が取れることを確かめる
 
 ## sandbox との関係
 

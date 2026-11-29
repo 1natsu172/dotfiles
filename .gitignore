@@ -22,6 +22,9 @@
 !.config/fnox
 .config/fnox/*
 !.config/fnox/config.toml
+!.config/fnox/proxy
+.config/fnox/proxy/*
+!.config/fnox/proxy/*.toml
 !.config/ccstatusline
 !.config/.bunfig.toml
 !.config/herdr
@@ -51,6 +54,9 @@ Brewfile.lock.json
 !.agents/skills/herdr/SKILL.md
 
 .gemini/*
+!.gemini/config
+.gemini/config/*
+!.gemini/config/mcp_config.json
 
 # Codex: auth.json / sessions / sqlite 等は機械固有の state なので追跡しない
 .codex/*
