@@ -161,8 +161,6 @@ Terminal Sandbox 内で mise 管理のツールと `.zshenv` を読むための 
 }
 ```
 
-将来 `agy-cli`（Antigravity CLI）を導入する場合、CLI 固有の設定先は `~/.gemini/antigravity-cli/settings.json` だが、`~/.gemini/config/config.json` のルールは Shared スコープとして引き継がれる。
-
 
 ### シェルのデフォルトを変更する
 

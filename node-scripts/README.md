@@ -34,10 +34,8 @@ bun run test        # テスト（bun test）
   ```bash
   bun ./node-scripts/src/claude-settings-symlink-guard.ts ~/.claude/settings.json
   ```
-- **mcp-stdio-http-bridge.ts**: 外部依存ゼロの Streamable HTTP ↔ stdio MCP 1:1 変換ブリッジ。
-  `bin/fnox-mcp-bridge` から `fnox proxy run --sandbox` 配下で起動され、`Mcp-Session-Id` /
-  `MCP-Protocol-Version`・JSON / SSE 応答・終了時の `DELETE` を処理する。認証ヘッダには fnox proxy
-  が注入したプレースホルダのみを載せ、実トークンは扱わない。設計と追加手順は
+- **mcp-stdio-http-bridge.ts**: 外部依存ゼロの Streamable HTTP / stdio MCP 1:1 変換ブリッジ。
+  `bin/fnox-mcp-bridge` から `fnox proxy run --sandbox` 配下で起動する。構成と追加手順は
   [docs/fnox-token-management.md](../docs/fnox-token-management.md) を参照。
 
 > 初期化は bun v1.2.13 の `bun init` ベース。TypeScript 7 移行に伴い `tsconfig.json` の `types` だけ
