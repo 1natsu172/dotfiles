@@ -38,10 +38,12 @@ token を親シェルの env に出さず、パッケージマネージャの子
 
 | シェル | 生成物 | 読み込み |
 |---|---|---|
-| zsh / bash | `bin/fnox-wrappers.sh` | `~/.zshrc` / `~/.bashrc` に手で足した `source` 行。sandbox は rc への書き込みを禁じているので、ここは人が 1 度だけ書く |
+| zsh / bash | `bin/fnox-wrappers.sh` | `~/.zshrc` / `~/.bashrc` に手で足した `source` 行。sandbox は rc への書き込みを禁じているので、ここは人が 1 度だけ書く。Antigravity 2.0 の非対話 zsh 向けには `~/.zshenv` からも `-r ~/.config/fnox/config.toml` ガード付きで読む |
 | fish | `~/.config/fish/conf.d/fnox-wrappers.fish` | conf.d として自動で読まれる |
 
 - Claude Code の Bash tool は、ログインシェルが fish でも zsh で動き、起動時に `~/.zshrc` の関数を snapshot する。AI が打つ `npm` に token を通すのは zsh の `source` 行なので、fish しか使わなくても消さない
+- Antigravity 2.0 は non-login / non-interactive zsh で動き `.zshrc` を読まないため、`.zshenv` の `ANTIGRAVITY_AGENT` ブロックで `-r "$HOME/.config/fnox/config.toml"` をガードに `bin/fnox-wrappers.sh` を `source` する。Terminal Sandbox 内では `config.toml` が遮断されてラッパーが発火せず（`bun test` 等を壊さない）、Unsandbox 実行時だけ自動で `fnox exec` が噛み `npm.flatt.tech` への 401 を防ぐ
+- **PM ラッパーに `fnox proxy run` ではなく `fnox exec` を使い続ける理由**: PM は `install` だけでなく `run dev` / `test` / `deploy` 等の汎用ランナーでもあるため、`fnox proxy run` で包むと (1) 子 env から `AWS_*`・`GOOGLE_APPLICATION_CREDENTIALS` 等のクラウド認証変数が自動削除される、(2) `sandbox = false` では `[audit] enabled = true` でも毎コマンドの stderr に非 sandbox 警告が出る（`sandbox = true` は開発用途やエージェントの Seatbelt と衝突する）、(3) 非 loopback プライベートネットワークやプロジェクト直下の `fnox.toml` と干渉する。単一ドメイン通信だけの MCP ブリッジとは性質が異なるため、PM は `fnox exec` を維持する
 - `command npm` で関数を飛ばして実体を直接起動できる
 - PATH の shim にしないのは、関数なら PATH に載らず mise などが起動する subprocess に継承されないため。shim だと mise の bootstrap が shim に再入して無限再帰したことがある
 - 関数を通るのは関数を持つシェルから打った場合だけ。`make` や Node の `child_process` などが直接起動する npm には注入されない。npm の postinstall は親の env を継承するので注入される
@@ -157,7 +159,8 @@ Claude Code の `headersHelper` は接続時にスクリプトを実行し、std
 
 ## sandbox との関係
 
-Claude Code の sandbox の中では op が TLS 検証に失敗するので、`fnox *` を `excludedCommands` で sandbox 外に出し、値を出力する `fnox get` / `fnox export` は deny している。token の要る操作は AI も `fnox exec -- <pm> ...` の形で打つ。詳細は [claude-code-security.md](./claude-code-security.md) の「fnox」節。
+- **Claude Code**: sandbox の中では op が TLS 検証に失敗するので、`fnox *` を `excludedCommands` で sandbox 外に出し、値を出力する `fnox get` / `fnox export` は deny している。token の要る操作は AI も `fnox exec -- <pm> ...` の形で打つ。詳細は [claude-code-security.md](./claude-code-security.md) の「fnox」節
+- **Antigravity 2.0**: 同じく macOS Seatbelt の中では Keychain / op / ネットワークが動かないため、レジストリ通信を伴う PM 操作は Unsandbox へエスカレーションされる。`.zshenv` の `-r ~/.config/fnox/config.toml` ガードにより、Unsandbox 実行時だけ自動で `fnox-wrappers.sh` が効き、素の `npm` / `bun` / `pnpm` でも `FLATT_NPM_TOKEN` が注入される。Global Permissions の Deny で `command(fnox get)` / `command(fnox export)` を塞ぐ（[README.md](../README.md#antigravity-20)）
 
 ## 障害時の回避
 

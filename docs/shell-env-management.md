@@ -35,6 +35,7 @@ Antigravity 2.0（デスクトップアプリ）のコマンド実行は `/bin/z
 - `ANTIGRAVITY_AGENT` と非対話シェル（`! -o interactive`）に限定して `mise hook-env -s zsh` を実行する。通常の `zsh` スクリプトや対話シェル、ログイン時の `/etc/zprofile`（`path_helper`）には干渉しない
 - 親 fish 由来の `__MISE_DIFF` を剥がして cwd のツール版と `[env]`（`JAVA_HOME`・`GOROOT`・`GOBIN`・`_.path`）に差し替え、`MISE_SHELL=zsh` に揃える
 - `~/.config/mise/config.toml` の読み取り可否（`-r`）をガードに置く。sandbox で config が遮断されたまま `hook-env` が走ると、継承済みのグローバル環境変数を `unset` してしまうため
+- 同じく `~/.config/fnox/config.toml` の読み取り可否（`-r`）をガードにして `bin/fnox-wrappers.sh` を `source` する。Terminal Sandbox 内では `fnox` / `op` が Keychain と外部通信を使えないためローカル PM コマンド（`bun test` 等）を素のまま通し、Unsandbox 実行時（`bun add` / `npm install` 等）だけ自動で `fnox exec` 経由にして registry の 401 を防ぐ（背景: [fnox-token-management.md](./fnox-token-management.md)）
 - Antigravity 2.0 の Terminal Sandbox は workspace とシステム領域以外を遮断する。必要な Global Permissions の一覧は [README.md の「Antigravity 2.0」](../README.md#antigravity-20) を参照（設定先の `~/.gemini/config/config.json` はアプリが自動書き換えするため追跡対象外。`.gemini/` 配下は `mcp_config.json` のみ allowlist で追跡している）
 - `agy-cli`（Antigravity CLI）は現在未導入。導入する場合、CLI 固有設定は `~/.gemini/antigravity-cli/settings.json` に分かれるが、`~/.gemini/config/config.json` は Shared スコープとして読み込まれる
 

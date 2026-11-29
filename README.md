@@ -135,16 +135,30 @@ https://memo.yammer.jp/posts/pdef を使って再構成するのもいいかも�
 
 ##### Antigravity 2.0
 
-Terminal Sandbox 内で mise 管理のツールと `.zshenv` を読むため、**Settings > General > Global Permissions** の **Allow** に以下を追加する（設定は `~/.gemini/config/config.json` に保存される。`config.json` は追跡対象外）。
+Terminal Sandbox 内で mise 管理のツールと `.zshenv` を読むための `allow` と、Unsandbox 実行時のシークレット直接出力を防ぐ `deny` を `~/.gemini/config/config.json`（追跡対象外）の `userSettings.globalPermissionGrants` にマージする（GUI からは **Settings > General > Global Permissions** に相当）。
 
-```text
-read_file(/Users/1natsu/.local/share/mise)
-read_file(/Users/1natsu/.config/mise)
-read_file(/Users/1natsu/dotfiles/.config/mise)
-read_file(/Users/1natsu/.zshenv)
-read_file(/Users/1natsu/dotfiles/.zshenv)
-write_file(/Users/1natsu/.local/state/mise)
-write_file(/Users/1natsu/Library/Caches/mise)
+```json
+{
+  "userSettings": {
+    "globalPermissionGrants": {
+      "allow": [
+        "read_file(/Users/1natsu/.local/share/mise)",
+        "read_file(/Users/1natsu/.config/mise)",
+        "read_file(/Users/1natsu/dotfiles/.config/mise)",
+        "read_file(/Users/1natsu/.zshenv)",
+        "read_file(/Users/1natsu/dotfiles/.zshenv)",
+        "write_file(/Users/1natsu/.local/state/mise)",
+        "write_file(/Users/1natsu/Library/Caches/mise)"
+      ],
+      "deny": [
+        "command(fnox get)",
+        "command(fnox export)",
+        "command(gh auth token)",
+        "command(gh secret)"
+      ]
+    }
+  }
+}
 ```
 
 将来 `agy-cli`（Antigravity CLI）を導入する場合、CLI 固有の設定先は `~/.gemini/antigravity-cli/settings.json` だが、`~/.gemini/config/config.json` のルールは Shared スコープとして引き継がれる。
