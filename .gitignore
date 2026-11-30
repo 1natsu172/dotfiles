@@ -57,6 +57,8 @@ Brewfile.lock.json
 !.gemini/config
 .gemini/config/*
 !.gemini/config/mcp_config.json
+!.gemini/config/hooks.json
+!.gemini/config/scripts
 
 # Codex: auth.json / sessions / sqlite 等は機械固有の state なので追跡しない
 .codex/*
