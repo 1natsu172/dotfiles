@@ -135,7 +135,7 @@ https://memo.yammer.jp/posts/pdef を使って再構成するのもいいかも�
 
 ##### Antigravity 2.0
 
-Terminal Sandbox 内で mise 管理のツールと `.zshenv` を読むための `allow` と、Unsandbox 実行時のシークレット直接出力を防ぐ `deny` を `~/.gemini/config/config.json`（追跡対象外）の `userSettings.globalPermissionGrants` にマージする（GUI からは **Settings > General > Global Permissions** に相当）。
+Terminal Sandbox 内で mise 管理のツールや Claude Code CLI（`~/.local/bin/claude` のリンク先）と `.zshenv` を読むための `allow` と、Unsandbox 実行時のシークレット直接出力を防ぐ `deny` を `~/.gemini/config/config.json`（追跡対象外）の `userSettings.globalPermissionGrants` にマージする（GUI からは **Settings > General > Global Permissions** に相当）。
 
 ```json
 {
@@ -143,6 +143,7 @@ Terminal Sandbox 内で mise 管理のツールと `.zshenv` を読むための 
     "globalPermissionGrants": {
       "allow": [
         "read_file(/Users/1natsu/.local/share/mise)",
+        "read_file(/Users/1natsu/.local/share/claude)",
         "read_file(/Users/1natsu/.config/mise)",
         "read_file(/Users/1natsu/dotfiles/.config/mise)",
         "read_file(/Users/1natsu/.zshenv)",
