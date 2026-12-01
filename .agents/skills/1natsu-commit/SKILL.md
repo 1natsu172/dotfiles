@@ -4,7 +4,7 @@ description: gitコミットの作成、コミットメッセージの記述、�
 license: MIT
 metadata:
   author: 1natsu
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Git コミット ベストプラクティス
@@ -19,7 +19,7 @@ metadata:
 
 ## コミットメッセージのフォーマット
 
-[Conventional Commits](https://www.conventionalcommits.org/) に従う。タイプ、description、スコープ、本文、フッターの詳細ルールは `1natsu-conventional-commits` スキルを参照。
+[Conventional Commits 1.0.0](https://www.conventionalcommits.org/) に従う。仕様が既知であれば追加の読み込みは不要だが、タイプ・スコープ・破壊的変更・本文・フッターの記述ルールに不確かな点がある場合のみ [references/conventional-commits.md](references/conventional-commits.md) を参照する。
 
 ```
 <type>(<scope>): <description>

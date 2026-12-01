@@ -160,7 +160,7 @@ frozen 検証に成功 → 通常の Phase 3 検証へ進む（typecheck / lint 
 サンドボックス・CI 等で `~/.npm`（既定キャッシュ）が EPERM になる場合、`--cache <writable-path>` でリダイレクトすることで突破できる。例:
 
 ```bash
-npm install --package-lock-only --cache /tmp/claude/npm-cache-<unique>
+npm install --package-lock-only --cache "${TMPDIR:-/tmp}/npm-cache-<unique>"
 ```
 
 `<writable-path>` は当該環境で書き込み可能で、可能なら一意性のあるパスを選ぶ（同時実行・キャッシュ競合の回避）。

@@ -4,7 +4,7 @@ description: Gitのコンフリクト解消をAI単独で完全自動化する�
 license: MIT
 metadata:
   author: 1natsu
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Auto Resolve Conflicts（自動コンフリクト解消）

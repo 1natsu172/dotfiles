@@ -1,11 +1,10 @@
 ---
 name: 1natsu-create-pr
 description: GitHub PRの作成、PRタイトルやdescriptionの記述時に使用する。Conventional Commitsフォーマットのタイトル、構造化されたdescription、多言語対応（en/ja）を提供する。
-argument-hint: "[lang]"
 license: MIT
 metadata:
   author: 1natsu
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Pull Requestの作成
@@ -84,14 +83,13 @@ wait
 ### ステップ2: 言語の決定
 
 以下の優先順位で言語を決定する：
-1. 引数（`$ARGUMENTS`）で指定された言語コード
-2. ユーザーがプロンプトで指定した言語
-3. デフォルト: `en`（英語）
+1. ユーザーが依頼時に明示した言語（例: 「日本語でPRを作って」「英語で作成して」「`ja`」「`en`」などの指定）
+2. デフォルト: `en`（英語）
 
-**使用例：**
-- `/1natsu-create-pr` → 英語（デフォルト）
-- `/1natsu-create-pr ja` → 日本語
-- `/1natsu-create-pr en` → 英語（明示指定）
+**指定の例：**
+- 「PRを作成して」 → 英語（デフォルト）
+- 「日本語でPRを作成して」 / 「`ja` でPRを作成して」 → 日本語
+- 「英語でPRを作成して」 / 「`en` でPRを作成して」 → 英語（明示指定）
 
 **対応言語：**
 - `en` — English（Summary, Test plan）
@@ -101,7 +99,7 @@ wait
 
 ### ステップ3: PRタイトルの作成
 
-[Conventional Commits](https://www.conventionalcommits.org/) フォーマットに従う（タイプやdescriptionの詳細ルールは `1natsu-conventional-commits` スキルを参照）：
+[Conventional Commits 1.0.0](https://www.conventionalcommits.org/) フォーマットに従う（タイプは `feat`/`fix`/`docs`/`refactor`/`test`/`chore` 等、絵文字なし・命令形・先頭小文字・末尾ピリオドなし）：
 
 ```
 <type>(<scope>): <description>

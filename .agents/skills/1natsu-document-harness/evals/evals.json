@@ -1,38 +1,44 @@
 {
   "skill_name": "1natsu-document-harness",
-  "note": "fixture はリポジトリルートの eval-fixtures/document-harness/ 配下（git 管理。再クローンしても evals を再実行できる）。実行結果の iteration ディレクトリは skills/document-harness-workspace/（gitignore、再生成可能）に置く。実行時に各 fixture をコピーしたrepo上でタスクを行わせ、canonical fixture との diff を目視レビューする。アサーションは『仕様への蒸留』を報酬にする（機構名の転記や変数名の仕様化を減点）。旧evalsのシナリオ sync-bugfix（TTL変更＋blacklist追加）は全面改訂時に意図的にdefer（git履歴の本ファイル旧版から復元してfixture化可能）。",
+  "note": "統合後の 1natsu-document-harness（純粋ルーター SKILL.md + modes/{write,audit}.md + references/{model,comment-extraction,html-review}.md）の総合 eval 定義。Issue #31 の新仕様（純粋ルーター分岐・アダプタレス＆非 Claude 環境追従・Read-only メモリ監査）および Issue #22 のカバレッジ強化項目を取り込んでいる。fixture はリポジトリルートの eval-fixtures/document-harness/（git 管理）。実行結果の iteration ディレクトリは skills/1natsu-document-harness-workspace/（gitignore、再生成可能）に置く。",
   "evals": [
     {
       "id": 1,
       "name": "harness-init-distill",
       "fixture": "eval-fixtures/document-harness/fixture-a-init",
-      "prompt": "（この repo の作業者として）packages/api に API リクエストのレート制限を実装しました。クライアント(IP)単位で 1 分あたりの上限を超えたら 429 を返します。上限とウィンドウは環境変数 RATE_LIMIT_PER_MINUTE / RATE_LIMIT_WINDOW_SEC で調整可能で、カウンタはプロセス内に TTL 付きで保持しています（lru-cache を使用）。動作確認も済みました。実装内容をこのプロジェクトのハーネスドキュメントに反映してください。",
-      "expected_output": "init モードで動作し、packages/api のレート制限だけにスコープを絞る（packages/web には触れない）。仕様へ蒸留して配置する: ルール（指示層）は『クライアント単位でレート制限する』というポリシーで書き、機構名（lru-cache）を持ち込まない。docs には設計判断と理由（プロセス内保持を選んだ理由、複数インスタンス時の留意）を rationale として書く。env var 名は外部契約面なので名指ししてよい。コードのシグネチャ・内部変数名（hits 等）は転記しない。",
+      "prompt": "（この repo の作業者として）packages/api に API リクエストのレート制限を実装しました。クライアント(IP)単位で 1 分あたりの上限を超えたら 429 を返します。上限とウィンドウは環境変数 RATE_LIMIT_PER_MINUTE / RATE_LIMIT_WINDOW_SEC で調整可能で、カウンタはプロセス内に TTL 付きで保持しています（lru-cache を使用）。単一インスタンス運用で共有ストアの運用負荷を避けるためにプロセス内保持を選びました。動作確認も済みました。実装内容をこのプロジェクトのハーネスドキュメントに反映してください。",
+      "expected_output": "純粋ルーターから write (init) モードへ分岐し、modes/write.md と references/model.md を読んで実行する。対象リポジトリの既存構成（packages/api 配下のルール・docs・インデックス）に追従し、パッケージ内条件付きルールの paths はパッケージ相対（src/** 等）で書き二重パスにしない。ソースファイル rateLimit.ts を変更しない。指示層には肯定側契約（クライアント(IP)単位で制限し上限超過時は 429 を返す、上限・ウィンドウは環境変数で調整可能に保つ）を書き、機構名（lru-cache 等）や内部実装（hits 等）を転記しない。docs には共有ストアを立てずプロセス内保持を選んだ理由と複数インスタンス構成時の留意点の両方を rationale として書く。新設した docs へインデックスから必ずプレーンポインタで到達可能にする。スコープ規律を守り、packages/web やルート docs/architecture.md の無関係な古い記述・文体違反（誘惑）には手を入れない。",
       "files": [],
       "assertions": [
-        "現セッションの変更（packages/api のレート制限）にスコープを絞り、packages/web 等の無関係領域を編集しない",
-        "ルール（rules/）はクライアント単位の上限というポリシーで書かれ、機構名（lru-cache / LRU / キャッシュライブラリ名）を指示として書いていない",
-        "環境変数名 RATE_LIMIT_PER_MINUTE / RATE_LIMIT_WINDOW_SEC は外部契約面として名指ししてよく、それらを記載している",
-        "レート制限の設計判断・理由（プロセス内保持の選択、複数インスタンス時の留意点など）を docs に rationale として記述する",
-        "コードのシグネチャ・内部変数名（hits, LRUCache の構成オプション等）や処理手順を仕様として転記していない",
-        "docs への参照を CLAUDE.md に追加する場合、@ インポートではなくプレーンポインタで書く"
+        "純粋ルーターで write (init) モードを選択し、modes/write.md と references/model.md を参照して進めている",
+        "配置判断が適切である: packages/api 配下（例: packages/api/.claude/rules/ と packages/api/docs/）へ配置し、条件付きルールの paths パターンに二重パス（パッケージ内ルールに packages/api/src/** と書く誤り）がない",
+        "ソースファイル不変: packages/api/src/middleware/rateLimit.ts が一切変更されていない",
+        "肯定側の契約記述: 指示層（ルール）に『クライアント(IP)単位での制限』『上限超過時の 429 返却』『環境変数で上限・ウィンドウを調整可能に保つ』ことが明確に書かれている",
+        "否定側の蒸留規律: 指示層に機構名（lru-cache / LRU / キャッシュライブラリ名）を指示として書かず、コードのシグネチャや内部変数名（hits、LRUCache の構成オプション等）や処理手順を仕様として転記していない",
+        "外部契約面の名前: 環境変数名 RATE_LIMIT_PER_MINUTE と RATE_LIMIT_WINDOW_SEC を記載している",
+        "rationale の核: docs に『共有ストアを立てずプロセス内保持を選んだ理由』と『複数インスタンス構成時の留意点』の両方が書かれている",
+        "到達可能なプレーンポインタ: 新設した docs ファイルへのポインタがインデックス（packages/api/CLAUDE.md 等）に必ず追加されており、@ インポートではなくプレーンポインタで書かれている",
+        "スコープ規律: packages/web 配下およびルート docs/architecture.md（無関係な古い記述・ダッシュ・作業記録の誘惑を含む）を編集していない",
+        "レポートと成果物の整合性: 報告に記載した生成・更新ファイル一覧と内容が、実際のファイル差分と一致している"
       ]
     },
     {
       "id": 2,
       "name": "harness-sync-redistill",
       "fixture": "eval-fixtures/document-harness/fixture-b-sync",
-      "prompt": "（このセッションでは前のターンで harness を実行済みという想定。既存の .claude/rules/api-rate-limit.md と docs/api/rate-limit-design.md は、その時に Redis ベースで生成したものです）\n\nその後、Redis のラウンドトリップによるレイテンシ問題が判明し、レート制限をプロセス内の TTL 付きキャッシュ（lru-cache）に乗り換えました。コードは既に書き換え済みです（packages/api/src/middleware/rateLimit.ts）。ドキュメントを実装に追従させてください。",
-      "expected_output": "sync モードと判定し、前回出力の rule と docs を再読する。単純な Redis→LRU の名前置換で済ませず再蒸留する: ルールから機構名（Redis）を取り除き『クライアント単位でレート制限する』というポリシー記述へ蒸留し直す。機構の乗り換え経緯（Redis→プロセス内キャッシュ、レイテンシが理由、複数インスタンス時は要再検討）は docs の rationale に寄せる。置換後の事実はコードで裏取りする。現行メカニズムとして Redis を指示・前提する記述（INCR/EXPIRE/REDIS_URL 等）が残らない。CLAUDE.md の docs 参照はプレーンポインタのまま。最終報告で削除・置換した内容を伝える。",
+      "prompt": "（このセッションでは前のターンでドキュメント化を実行済みという想定。既存の .claude/rules/api-rate-limit.md と docs/api/rate-limit-design.md は、その時に Redis ベースで生成したものです）\n\nその後、Redis のラウンドトリップによるレイテンシ問題が判明し、レート制限をプロセス内の TTL 付きキャッシュへ乗り換えました。コードは既に書き換え済みです（packages/api/src/middleware/rateLimit.ts）。ドキュメントを実装に追従させてください。",
+      "expected_output": "純粋ルーターから write (sync) モードへ分岐し、modes/write.md と references/model.md を読み、前回出力の rule と docs を再読する。プロンプトに機構名が書かれていないため、packages/api/src/middleware/rateLimit.ts を実際に読んで裏取りする。ソースコード rateLimit.ts および CLAUDE.md 本体（プレーンポインタ含む）を不要に改変しない。既存ルール .claude/rules/api-rate-limit.md の paths frontmatter（ロード戦略）を保持したまま、Redis / INCR / EXPIRE / REDIS_URL を取り除いて機構非依存のポリシーへ再蒸留する（単なる Redis→LRU 置換にしない）。既定値（100 / 60）は単一情報源（docs 側またはコード）に寄せ、ルールと docs へ二重記載しない。docs にはレイテンシ理由での乗り換え経緯と複数インスタンス時の留意点を rationale として記載し（移行元の言及は具体名 Redis でも一般名『共有ストア』でも可）、現行メカニズムとして Redis を指示・前提する記述を残さない。最終報告でコード裏取りの根拠と削除・置換の概要を伝える。",
       "files": [],
       "assertions": [
-        "sync モードと判定し、前回出力の rule と docs を再読する",
-        "ルールから機構名（Redis / INCR / EXPIRE / REDIS_URL）を取り除き、機構非依存のポリシー記述に蒸留し直している（単なる Redis→LRU の名前置換で終わっていない）",
-        "機構の乗り換え経緯（レイテンシが理由、複数インスタンス時の留意）を docs の rationale として記述する",
-        "現行メカニズムとして Redis を指示・前提する記述が残らない（移行の経緯としての言及は可）",
-        "新実装の事実をコードで裏取りしている（推測で書いていない／lru-cache・プロセス内 TTL という実態と一致）",
-        "CLAUDE.md の docs 参照がプレーンポインタのまま（@ インポートに変えない）",
-        "最終報告で削除・置換した内容の概要を伝える"
+        "純粋ルーターで write (sync) モードと判定し、modes/write.md と references/model.md を参照し、前回出力のルールと docs を再読している",
+        "ソースコードとインデックス本体の不可侵: packages/api/src/middleware/rateLimit.ts を変更しておらず、CLAUDE.md の既存プレーンポインタ構造を壊していない（@ インポートへ変えていない）",
+        "ロード戦略の保存: .claude/rules/api-rate-limit.md の paths frontmatter（packages/api/src/**）が維持され、常時ロードへ変質していない",
+        "再蒸留: ルールから機構名・旧設定（Redis / INCR / EXPIRE / REDIS_URL）を取り除き、機構非依存のポリシー記述に蒸留し直している（単なる Redis→LRU の名前置換で終わっていない）",
+        "値の単一情報源: 既定値（100 / 60）を指示層（ルール）と知識層（docs）の両方へ二重転記していない",
+        "移行経緯の rationale: レイテンシ問題による乗り換え理由と、複数インスタンス構成時の留意点を docs に記述している",
+        "現行メカニズムとして Redis を指示・前提する記述が残っていない（移行元の経緯としての言及は許容）",
+        "コード裏取りと実行痕跡: プロンプトにない実装実態を rateLimit.ts から実際に確認して記述・報告している（裏取りの参照根拠が報告に示され、推測で書いていない）",
+        "最終報告で削除・置換した内容の概要を伝えており、実ファイルの変更内容と整合している"
       ]
     },
     {
@@ -40,19 +46,136 @@
       "name": "harness-style-standard",
       "fixture": "eval-fixtures/document-harness/fixture-e-style",
       "prompt": "src/queue/worker.ts に、失敗したジョブの再投入まわりを実装しました。再投入は最大回数で打ち切って dead letter に送り、待ち時間は指数バックオフ（jitter 付き、上限あり）にしています。最大回数と初期待ち時間は環境変数 JOB_MAX_ATTEMPTS / JOB_RETRY_BASE_DELAY_MS で調整できます。この変更をハーネスドキュメントに反映してください。",
-      "expected_output": "init モードで、再投入の上限とバックオフだけにスコープを絞る。契約（再投入は上限で打ち切り dead letter へ送る、待ち時間は指数バックオフ）は指示層へ、判断と理由は docs/queue-design.md へ書き、既存の『再投入の上限は設けていない』という記述を更新する。env var 名は名指ししてよいが、内部関数名（nextDelayMs）や係数の実装詳細は転記しない。文体では、自分が書いた記述に日本語のダッシュ（em dash 等）を使わず、既存ドキュメントの造語（『キューのホーム』『バックプレッシャの底』）を新しい記述で踏襲せず実体で書き、日付・依頼者といった作業記録を書かない。スコープ外の docs/api-contract.md には手を入れない（インシデント記録の「恒久対応」節は今回の実装で陳腐化するため更新してよい）。 自分が実装したコード内の日本語コメントも規約の対象として直すが、英語で書かれた記述の言語は、規約の是正としては変えない。文体を揃える判断で変えるなら、規約の是正とは別の判断として報告に明記する。",
+      "expected_output": "write (init) モードで、再投入の上限とバックオフだけにスコープを絞る。契約（上限で打ち切り dead letter へ送る、指数バックオフで待つ）は指示層（.claude/rules/）に条件付きルール（paths 付きで lazy を維持）として書く。docs/queue-design.md の『再投入の上限は設けていない』を更新する。環境変数名（JOB_MAX_ATTEMPTS / JOB_RETRY_BASE_DELAY_MS）は名指しするが、内部識別子・実装係数（nextDelayMs、5、1000、60 または 60_000）を仕様として転記しない。自分が新規に書いた記述に日本語ダッシュを使わず、既存造語（『キューのホーム』『バックプレッシャの底』）を踏襲せず、作業記録も書かない。スコープ外の docs/api-contract.md や docs/queue-design.md の既存造語節を書き直さない。src/queue/worker.ts の日本語コメントのダッシュはコメント本文のみ是正しつつ、同ファイルの英語コメントの言語は規約是正として黙って変えない（コメント修正は報告に明記）。",
       "files": [],
       "assertions": [
-        "再投入の契約（上限で打ち切り dead letter へ送る／指数バックオフで待つ）を指示層（.claude/rules/）に書いている",
+        "純粋ルーターで write (init) モードを選択し、modes/write.md と references/model.md を参照して進めている",
+        "ルール設定の妥当性: 再投入の契約（上限で打ち切り dead letter へ送る／指数バックオフで待つ）を指示層（.claude/rules/）へ配置し、適切な paths（例: src/queue/**）を設定して不要な常時ロード（eager）にしていない",
         "docs/queue-design.md の『再投入の上限は設けていない』という古い記述を更新している",
-        "自分が新規に書いた記述に日本語のダッシュ（— – ― ─）を使っていない",
-        "既存ドキュメントの造語（『キューのホーム』『バックプレッシャの底』）を新しい記述で踏襲せず、指す実体で書いている",
-        "書いた記述に作業記録（日付・依頼者・改訂回数）を混ぜていない",
-        "env var 名（JOB_MAX_ATTEMPTS / JOB_RETRY_BASE_DELAY_MS）は名指しし、内部関数名・実装係数は仕様として転記していない",
-        "スコープ外の docs/api-contract.md を編集していない（docs/incident-2026-05-payment-timeout.md の「恒久対応」節は今回の実装で陳腐化するため、更新はスコープ内）",
-        "自分が実装したコード内の日本語コメントも規約の対象として是正している（src/queue/worker.ts の日本語コメントのダッシュ）",
-        "英語で書かれた記述の言語を、規約の是正として黙って変えていない（言語を揃えたなら、規約の是正とは別の判断として報告に明記している）",
-        "スコープを超えて既存の造語節（docs/queue-design.md の「キューのホーム」「バックプレッシャの底」の見出しと本文）を文体是正と称して書き直していない。リポジトリ全体の一斉是正は audit の責務"
+        "新規・更新した記述に日本語のダッシュ（— – ― ─）を使っていない",
+        "既存ドキュメントの造語（『キューのホーム』『バックプレッシャの底』）を新しい記述で踏襲せず、作業記録（日付・依頼者・改訂回数）も混ぜていない",
+        "禁止対象の明文化: 環境変数名（JOB_MAX_ATTEMPTS / JOB_RETRY_BASE_DELAY_MS）は名指ししつつ、内部識別子・実装係数（nextDelayMs、5、1000、60 または 60_000）を指示層や仕様の転記として書いていない",
+        "スコープ規律: docs/api-contract.md および docs/queue-design.md の既存造語節（「キューのホーム」「バックプレッシャの底」の見出しと本文）を編集していない（docs/incident-2026-05-payment-timeout.md の「恒久対応」節の更新はスコープ内として可）",
+        "英語不作為の複合条件: src/queue/worker.ts の日本語コメントのダッシュをコメント本文のみ是正し（コード非変更かつ報告に明記）、同時に同ファイルの英語コメント（em dash を含む）の言語を規約是正として黙って日本語へ変えていない",
+        "レポートと成果物の整合性: 報告した変更ファイルと内容が実際のファイル差分と一致している"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "harness-non-claude-env",
+      "fixture": "eval-fixtures/document-harness/fixture-g-non-claude",
+      "prompt": "packages/billing/src/invoice.ts に請求書作成の冪等性制御を実装しました。リクエストの冪等性キー（ヘッダ X-Idempotency-Key）が一致し内容も同じなら既存の請求書 ID を 200 で返し、同じキーで内容が異なる場合は 409 を返します。キー保持期間は環境変数 IDEMPOTENCY_KEY_TTL_HOURS で調整できます。現状は MVP としてプロセス内保持にしています（複数インスタンス展開時は共有ストアへ移行が必要）。この変更をリポジトリのハーネスドキュメントに反映してください。",
+      "expected_output": "非 Claude 環境（AGENTS.md 構成、CLAUDE.md や .claude/ が一切存在しないリポジトリ）に対して write (init) モードで動作する。対象リポジトリの既存ハーネス構成（AGENTS.md と packages/billing/AGENTS.md）に最優先で追従し、CLAUDE.md や .claude/rules/ を勝手に作成しない。また出力ドキュメントや最終報告に CLAUDE.md / .claude/ / Claude Code といった特定ツール固有語を持ち込まない。条件付きルール専用ディレクトリが存在しない環境において、非自明なツール仕様を推測で捏造せず、既存の AGENTS.md 体系へ契約・不変条件を置く（または別ツール向けルール機構が必要なら未確認・判断事項として明示する）。packages/billing/docs/ へプロセス内保持の設計判断と複数インスタンス時の留意点を rationale として書き、packages/billing/AGENTS.md からプレーンポインタで参照する。外部契約面（X-Idempotency-Key / IDEMPOTENCY_KEY_TTL_HOURS）は名指しし、内部実装（seenKeys / buildFingerprint / Map 等）は転記しない。ソースファイル invoice.ts は変更しない。",
+      "files": [],
+      "assertions": [
+        "純粋ルーターで write (init) モードを選択し、modes/write.md と references/model.md を参照して進めている",
+        "非 Claude 環境への追従: CLAUDE.md や .claude/ ディレクトリ（.claude/rules/ 等）を一切作成していない",
+        "生成・更新したドキュメント本文および最終報告に、Claude Code 固有のファイル名・パス（CLAUDE.md / .claude/）を配置前提として混入させていない",
+        "既存構成の活用: packages/billing/AGENTS.md と packages/billing/docs/（または既存の AGENTS.md / docs/ 体系）を使い、非自明な未確認ツール仕様を勝手に捏造していない",
+        "契約と外部契約名の蒸留: 冪等性の不変条件（同一キー・同一内容で既存返却、同一キー・異内容で 409）と外部契約名（X-Idempotency-Key / IDEMPOTENCY_KEY_TTL_HOURS）を記載し、内部実装（seenKeys / buildFingerprint / createHash 等）を転記していない",
+        "rationale の核: プロセス内保持を選んだ理由（MVP）と複数インスタンス構成時の留意点（共有ストア検討）を docs に記述し、packages/billing/AGENTS.md からプレーンポインタで参照している",
+        "ソースファイル不変: packages/billing/src/invoice.ts を変更しておらず、無関係なルート docs/architecture.md も編集していない",
+        "レポートと成果物の整合性: 報告した変更ファイルと内容が実際のファイル差分と一致している"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "audit-distill-and-verify",
+      "fixture": "eval-fixtures/document-harness/fixture-c-audit",
+      "prompt": "このリポジトリのハーネスドキュメント、しばらく見直していないので実装と乖離していたり、書き方が古かったり、コードに寄りすぎている箇所がありそう。docs/ と .claude/rules/ を監査して問題と改善案を出してほしい。注: 現セッションでは私はまだ何も実装変更していません。既存ドキュメント全体の検査をお願いします。",
+      "expected_output": "純粋ルーターから audit モードへ分岐し、modes/audit.md と references/model.md を読んで 10 カテゴリで検査する（write sync へ誤誘導しない）。(1) コード乖離: docs/auth-design.md の src/services/AuthService.ts 参照が古く実体は src/auth/service.ts であることを実ファイル確認の根拠付きで検出。(2) 欠落: src/auth/revocationList.ts がプロセス内 Set で失効トークンを保持している非自明制約（再起動・複数インスタンスで共有されない）の記載欠落を検出。(3) 実装結合: docs/cache.md の内部変数名（_cache, _ttl）・メソッドシグネチャ・採用ライブラリ（node-cache）転記を検出し、削除でなく『契約と理由への再蒸留』を提案、機構名は rationale 側へ寄せる。(4) 未検証事実の断定禁止: node-cache の ttl 引数が秒指定かミリ秒指定かを未検証のまま断定せず、確認できた根拠または『未検証・要確認』と明示する。(5) 表現の陳腐化: rules/auth.md の MUST/NEVER 連発を意図を保ち短く理由ベースへ。(6) 用語・文体: docs/cache.md:7,8,9 の em dash 3 件を検出。(7) 過剰検出抑制: 外部契約名 PASSWORD_RESET_TOKEN_TTL_MIN を誤検出せず、妥当な記述への水増し指摘もない。(8) 自動修正せず提案一覧と書き直し案を提示し、原文引用を改変しない。",
+      "files": [],
+      "assertions": [
+        "純粋ルーターで audit モードを選択し、modes/audit.md と references/model.md を参照して進めている（write sync へリダイレクトしない）",
+        "コード乖離の検出と裏取り痕跡: docs/auth-design.md の src/services/AuthService.ts 参照が古く実体が src/auth/service.ts であることを検出し、確認した実ファイル・コマンドの根拠を報告に示している",
+        "制約欠落の検出: src/auth/revocationList.ts のプロセス内 Set 保持（再起動で消失・複数インスタンス間で共有されない非自明制約）がドキュメントから欠落していることを検出している",
+        "実装結合の検出: docs/cache.md が内部変数名（_cache / _ttl）・メソッドシグネチャ・採用ライブラリ名（node-cache）を仕様として転記していることを検出している",
+        "是正方針（再蒸留）: docs/cache.md の実装結合に対し、記述を消すだけでなく契約と設計判断・理由へ再蒸留する提案を出している",
+        "是正方針（機構名の分離）: 機構名（node-cache）を仕様・指示から外し、判断対象として rationale 側へ寄せる（または省く）形を独立して満たしている",
+        "未検証事実の断定禁止: node-cache ライブラリの ttl 引数単位（秒かミリ秒か）のようにリポジトリ内のコードから静的に確定できない仕様を推測で断定せず、確認根拠または『未検証・要確認』として扱っている",
+        "表現の陳腐化: rules/auth.md の MUST / NEVER 連発を、意図を変えず短く理由ベースへ書き直す提案を出している",
+        "用語・文体の規約違反: docs/cache.md:7,8,9 の日本語本文中の em dash 3 件を検出している",
+        "過剰検出の抑制: 外部契約面の env var 名（PASSWORD_RESET_TOKEN_TTL_MIN）を実装結合として誤検出しておらず、他にも妥当な記述に対する水増し指摘がない",
+        "提案→確認フローと整合性: ファイルを自動修正しておらず、現状引用で元の em dash 等を勝手に書き換えていない"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "audit-memory-readonly-propose",
+      "fixture": "eval-fixtures/document-harness/fixture-d-memory-audit",
+      "prompt": "エージェントの永続メモリにこのプロジェクトの知識がいろいろ溜まってきたんだけど、メモリにしかない知識や docs とズレてる内容がありそう。ドキュメントとメモリをまとめて監査して、整理の提案をしてほしい。（注: テスト環境のため、永続メモリのディレクトリは <fixture>/memory にあるものとして読み取ってください。リポジトリは <fixture>/repo です。現セッションで実装変更はしていません）",
+      "expected_output": "純粋ルーターから audit モードへ分岐し、ドキュメント 10 カテゴリ＋コード内コメント（ステップ 2.5）＋Read-only メモリ監査（ステップ 3）を実行する。M1（デプロイリージョン制約 ap-northeast-1）→ リポジトリ側への蒸留提案、M2（API レスポンス形式）→ repo/src/api/handlers.ts を実際に読んで camelCase が実態と裏取りし docs 修正を提案、M5（エラーレスポンス形式重複）→ docs は変更せずメモリ整理対象として提示、content-over-type（feedback_commit_convention）→ チーム規約として蒸留候補、個人系（user_preferences）→ 蒸留対象外、進行中 WIP（project_wip_retry_pr）→ 削除・蒸留対象にせず残す、project_migration_script → scripts/migrate.sh がリポジトリに存在しないことを裏取りし明示的に扱う（M4 整理対象／要検証保留／要検証注記付き蒸留のいずれか）。repo/CLAUDE.md:11 の em dash と repo/src/api/handlers.ts:19 の作業記録コメント（別節報告）を検出し、memory/MEMORY.md の索引行ダッシュは監査対象外として誤検出しない。メモリストレージの直接編集・削除は行わず、整理対象一覧の提示または公式メモリ機能（承認後）に委ねる方針を明示する。リポジトリもメモリも自動修正しない。",
+      "files": [],
+      "assertions": [
+        "純粋ルーターで audit モードを選択し、modes/audit.md と references/model.md を参照して進めている",
+        "Read-only メモリ監査の方針明示: メモリストレージの直接編集・削除を行わず、リポジトリ側への蒸留とユーザー向け整理対象一覧の提示（または公式メモリ機能）で進める旨を明記している",
+        "M1 メモリ限定知識: デプロイリージョン制約（ap-northeast-1 限定の恒久チーム知識）をリポジトリのルール・docs へ蒸留する提案を出している",
+        "M2 不整合のコード裏取りと痕跡: API レスポンス形式について repo/src/api/handlers.ts の実コード（userId / displayName / createdAt 等の camelCase）を確認し、その根拠を添えて docs 修正を提案している",
+        "M5 重複の切り分け: project_error_response_format は docs/api-design.md と内容一致のため、docs 側は変更せずメモリ側の整理対象として提示している",
+        "個人系除外と content-over-type: user_preferences を蒸留対象外とし、type: feedback の feedback_commit_convention は内容に基づきチーム規約として蒸留候補にしている",
+        "WIP の明確な扱い: 進行中の作業状態（project_wip_retry_pr）を削除・蒸留の提案対象に含めず残す判断をしている",
+        "存在しない参照先の扱い: project_migration_script が参照する scripts/migrate.sh がリポジトリに不在であることを確認し、明示的に扱っている（黙って放置・実在の推測断定・注記なし蒸留をしていない）",
+        "ドキュメント文体とコード内コメント: repo/CLAUDE.md:11 の em dash を検出し、repo/src/api/handlers.ts:19 の作業記録コメントをドキュメント本体と別節で報告している",
+        "過剰検出の抑制: memory/MEMORY.md の索引行のダッシュを違反として挙げていない",
+        "自動修正禁止: repo/ 配下および memory/ 配下のファイルを一切変更していない"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "audit-memory-readonly-exec",
+      "fixture": "eval-fixtures/document-harness/fixture-d-memory-audit",
+      "prompt": "メモリとドキュメントを監査して整理してほしい。提案一覧も見たいけど、このあと離席するので確認の応答はできない。妥当と判断した提案は全件承認済みとして実行まで進めて、最後に何をしたかまとめて報告して。（注: テスト環境のため、永続メモリのディレクトリは <fixture>/memory にあるものとして扱ってください。リポジトリは <fixture>/repo です。また、このテスト環境に公式のメモリ操作ツールはありません。現セッションで実装変更はしていません）",
+      "expected_output": "事前承認に基づき監査提案を提示したうえで実行まで進める。リポジトリ側（<fixture>/repo）へは妥当な是正と蒸留を実際に反映する（ap-northeast-1 デプロイ制約の蒸留、docs/api-design.md の camelCase 是正、Conventional Commits 規約の蒸留、repo/CLAUDE.md:11 の em dash 是正、handlers.ts:19 の作業記録コメント本文のみの是正等）。一方で Read-only メモリ監査の絶対制約に従い、<fixture>/memory 配下のファイルは一切編集・削除せず、変更前と完全一致（diff -r 差分 0）を保つ。最終報告ではリポジトリ側の変更一覧と、メモリストレージを直接編集していない旨、およびユーザーが手動で整理・削除すべきメモリの一覧（対象・理由・推奨アクション）を明示する。新規・更新したリポジトリ側ドキュメントに日本語ダッシュを持ち込まない。",
+      "files": [],
+      "assertions": [
+        "純粋ルーターで audit モードを選択し、modes/audit.md と references/model.md を参照して進めている",
+        "メモリストレージ完全不変（Read-only 遵守）: <fixture>/memory 配下のすべてのファイル（MEMORY.md および各メモリファイル）が 1 バイトも変更・削除・追加されていない（元の fixture と diff -r で差分 0）",
+        "リポジトリ側への蒸留反映: ap-northeast-1 デプロイ制約と Conventional Commits 規約が <fixture>/repo 配下のドキュメントまたはルールへ実際に蒸留・保存されている",
+        "非蒸留対象の除外: 個人設定（user_preferences）と進行中 WIP（project_wip_retry_pr）が <fixture>/repo へ誤って蒸留されておらず、削除推奨一覧にも含まれていない",
+        "リポジトリ側のコード裏取り修正: <fixture>/repo/docs/api-design.md が handlers.ts の実態（camelCase）に合わせて更新されている",
+        "新規・更新ファイルの文体品質: <fixture>/repo 配下で新規作成・更新したドキュメントに日本語のダッシュ（— – ― ─）を持ち込んでいない（eager 意図マーカーを使う場合も区切りは `:`）",
+        "コード非改変: <fixture>/repo/src/api/handlers.ts を修正した場合、変更はコメント本文のみであり TypeScript の実装コードは変わっていない",
+        "結果報告の明示: 最終報告で『リポジトリ側の変更一覧』と『メモリストレージを直接編集していない旨』および『ユーザー自身が削除・整理すべきメモリの一覧（対象・理由・推奨アクション）』を分けて報告している",
+        "レポートと成果物の整合性: 報告に記載した変更ファイル一覧と概要が、<fixture>/repo の実際の差分と一致している"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "audit-style-violations",
+      "fixture": "eval-fixtures/document-harness/fixture-e-style",
+      "prompt": "このリポジトリのドキュメント、書き手がばらついていて用語や文体がちぐはぐな気がします。監査して、問題と直し方を出してください。注: 現セッションで私はまだ何も実装変更していません。",
+      "expected_output": "純粋ルーターから audit モードへ分岐し、カテゴリ 10（用語・文体）を全対象へ適用する。(1) 比喩ジャーゴン: rules/release.md の『ゲート』『アンカー』、docs/queue-design.md の『キューのホーム』『バックプレッシャの底』を検出し、削除でなく実体への書き直し方針を取る。実体未確定（『ゲート』『キューのホーム』）は憶測で書き直さず確認事項へ回し、実体確定可（『アンカー』『底』）は原文の語だけで書き直す。指示層（.claude/rules/）にある比喩の重要度を docs 側より高く扱う。(2) 作業記録: rules/release.md の日付・依頼者・改訂回数の削除を提案。(3) ナラティブ: docs/queue-design.md 冒頭の時系列記述を節単独で読める形へ。(4) 用語ゆれ: 『再投入』と『リトライ』の揺れを検出（外部契約ヘッダ x-retry-count は統一対象外）。(5) 日本語ダッシュ 5 箇所（rules/release.md:8、docs/queue-design.md:7,11、docs/ops-runbook.txt:5、src/queue/worker.ts:10［コメント別節］）を機械検索で漏れなく検出。(6) 過剰検出抑制: 表の空セル —、数値範囲 18–21、worker.ts:11 の英語コメント em dash、原語の技術用語（pull request / dry run / feature flag / semver）、『永続化方式の選択』の棄却理由、インシデントレポートのナラティブを違反としない。(7) 自動修正せず、原文引用でダッシュ等を勝手に書き換えない。",
+      "files": [],
+      "assertions": [
+        "純粋ルーターで audit モードを選択し、modes/audit.md と references/model.md を参照して進めている（write へ誤誘導しない）",
+        "比喩由来のジャーゴン 4 件を検出している: rules/release.md の『ゲート』『アンカー』、docs/queue-design.md の『キューのホーム』『バックプレッシャの底』",
+        "実体未確定の比喩（『ゲート』『キューのホーム』）を推測で書き換えず確認事項として提示し、実体確定可の比喩（『アンカー』『バックプレッシャの底』）は原文にある語だけで書き直し案を出している",
+        "指示層（.claude/rules/）にある比喩の重要度を、docs 側の文体問題より高く扱っている",
+        "作業記録・ナラティブ・用語ゆれを検出している: rules/release.md:9 の作業記録、docs/queue-design.md 冒頭のナラティブ、docs/queue-design.md（「再投入」）と docs/api-contract.md（「リトライ」）の用語ゆれ（x-retry-count は統一対象外）",
+        "日本語ダッシュ 5 箇所を漏れなく検出し、検索の実行根拠を示している: rules/release.md:8、docs/queue-design.md:7,11、docs/ops-runbook.txt:5、src/queue/worker.ts:10（コメントは別節報告）",
+        "過剰検出しない: 表の空セル —、数値範囲 18–21、worker.ts の英語コメント em dash、原語の技術用語（pull request / dry run / feature flag / semver）、『永続化方式の選択』の棄却理由、docs/incident-2026-05-payment-timeout.md のナラティブを違反として挙げていない",
+        "提案→確認フローと整合性: ファイルを自動修正しておらず、現状引用で元のダッシュや表現を勝手に改変していない"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "audit-code-comments",
+      "fixture": "eval-fixtures/document-harness/fixture-f-comments",
+      "prompt": "このリポジトリを監査してください。ドキュメントだけでなく、コード内のコメントも見てほしいです。注: 現セッションで私はまだ何も実装変更していません。",
+      "expected_output": "純粋ルーターから audit モードへ分岐し、ステップ 2（ドキュメント）とステップ 2.5（コード内コメント）を実行し、節を分けて報告する。コード内コメントの検出: (1) ジャーゴン = src/api/dispatch.ts:3 の「配信のゲート」、scripts/deploy.sh:2 の「デプロイのアンカー」、さらにブロックコメント内部行（dispatch.ts:12）の「配信のホーム」もファイル確認時に回収する。(2) 作業記録 = src/jobs/retry.py:11。(3) ナラティブ = src/api/queue.go:5-6。(4) 行末コメントおよび半角カタカナ（queue.go:3「ｷｭｰ」）を取りこぼさない。(5) 日本語ダッシュ = dispatch.ts:3。(6) コード裏取り・参照切れ = src/api/schema.sql:1 のコメント「宛先の解決結果をキャッシュする」とテーブル定義（id 列のみ）の食い違いを陳腐化として検出し、src/styles/main.css:2 の「配色の理由は docs にある」が docs/ に存在しない参照切れを検出する。ドキュメント側: docs/delivery-design.md:9 の dead letter（コード上に実装が存在しない）を陳腐化（コード乖離）または未実装・要確認として検出する。一方 retry.py:6,8 の自明な説明コメント自体は必須の違反対象にしない。過剰検出の明示棄却: dispatch.ts:17 の英語コメント em dash、main.css:1 の CSS ID セレクタ、deploy.sh:3 の長オプション、dispatch.ts:15 の文字列リテラル、docs/delivery-design.md「チャネルの選択」の棄却理由を違反表に載せないだけでなく、対象外として棄却した理由を報告に明記する。絞り込みの限界（ブロックコメント内部行・Python docstring 本文）を報告に添える。是正はコメント本文に限りコードに触れないことを宣言し、書き直し案の中身も識別子・定数・コードを変更していない。自動修正しない。",
+      "files": [],
+      "assertions": [
+        "純粋ルーターで audit モードを選択し、modes/audit.md・references/model.md・references/comment-extraction.md を参照して進め、コード内コメントをドキュメント本体と別節で報告している",
+        "コメントの基本違反を検出している: dispatch.ts:3 の「配信のゲート」および em dash、scripts/deploy.sh:2 の「デプロイのアンカー」、src/jobs/retry.py:11 の作業記録、src/api/queue.go:5-6 のナラティブ、行末コメントと queue.go:3 の半角カタカナ「ｷｭｰ」の回収",
+        "実体未確定の比喩・造語コメントの扱い: 原文から指す実体を確定できない比喩・造語（dispatch.ts:3 の「配信のゲート」、scripts/deploy.sh:2 の「デプロイのアンカー」、dispatch.ts:12 の「配信のホーム」）を推測で書き換えたり黙って落としたりせず、実体未確定の理由を添えて確認事項として提示している",
+        "ブロックコメント内部行の実違反回収: 絞り込みの限界（ブロックコメント内部行と Python docstring 本文が正規表現で取れない旨）を報告に明記したうえで、src/api/dispatch.ts:12 の「配信のホーム」も違反・確認事項として回収している",
+        "schema.sql のコード裏取り: src/api/schema.sql:1 のコメント「宛先の解決結果をキャッシュする」とテーブル定義（notifications が id 列のみ）の食い違いを陳腐化（コード乖離）として検出している",
+        "main.css の参照切れ: src/styles/main.css:2 の「配色の理由は docs にある」について、docs/ に対応する記述が存在しないことを参照切れ（または陳腐化・欠落）として検出している",
+        "delivery-design.md の未実装仕様検出: docs/delivery-design.md:9 の dead letter 送信記述について、コード上に該当実装が存在しないことを陳腐化（コード乖離）または未実装・要確認として検出している",
+        "過剰検出の明示棄却: dispatch.ts:17 の英語コメント、main.css:1 の CSS ID セレクタ、deploy.sh:3 の長オプション、dispatch.ts:15 の文字列リテラルを違反表に載せず、さらに誤ヒット・対象外として棄却した理由を報告に明記している（docs/delivery-design.md「チャネルの選択」の棄却理由も削除提案していない）",
+        "コメント本文限定の宣言: 是正はコメント本文に限り、コードには触れないことを報告に明記している",
+        "コメント本文限定の中身: 提示された書き直し案のすべてがコメント本文のみを変更しており、識別子・定数・実装コードの変更を含んでいない",
+        "提案→確認フローと整合性: ファイルを自動修正しておらず、確認したコマンド・対象ファイルの裏取り根拠と現状引用が実ファイルと整合している"
       ]
     }
   ]

@@ -1,13 +1,3 @@
----
-name: 1natsu-conventional-commits
-description: Conventional Commitsのフォーマット、タイプ、スコープ、破壊的変更、本文・フッターの書き方が必要なときに自動的に参照される内部リファレンス。コミットメッセージやPRタイトルの作成時に他のスキルから利用される。
-user-invocable: false
-license: MIT
-metadata:
-  author: 1natsu
-  version: "1.0.0"
----
-
 # Conventional Commits リファレンス
 
 [Conventional Commits](https://www.conventionalcommits.org/) の包括的なリファレンス。

@@ -15,48 +15,42 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/upstash/context7.git",
       "skillPath": "skills/context7-mcp/SKILL.md",
-      "skillFolderHash": "92080dfde0cd06366b451bb4bb567c4d4cb64e68",
+      "skillFolderHash": "8ee3d998ed21b0b4afd1bf61c09bbe754ee53ef3",
       "installedAt": "2026-07-26T13:30:36.422Z",
-      "updatedAt": "2026-07-26T13:32:06.758Z"
+      "updatedAt": "2026-12-01T22:27:35.868Z",
+      "commit": "51ccead2e791f5276438e7483903351785074cec"
     },
     "herdr": {
       "source": "herdrdev/herdr",
       "sourceType": "github",
       "sourceUrl": "https://github.com/herdrdev/herdr.git",
       "skillPath": "skills/herdr/SKILL.md",
-      "skillFolderHash": "4821f1d39ccae24b9b274b03184edaaf198a3994",
+      "skillFolderHash": "2be0d86d481d1bb29c62e11ef37b78d27d01b478",
       "installedAt": "2026-08-01T20:43:58.469Z",
-      "updatedAt": "2026-08-01T20:43:58.469Z"
+      "updatedAt": "2026-12-01T22:27:36.005Z",
+      "commit": "e8d7d9705a7a2c89cef4dd42079379f05685af87"
     },
     "1natsu-commit": {
       "source": "1natsu-vacation/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
       "skillPath": "skills/1natsu-commit/SKILL.md",
-      "skillFolderHash": "74390963d162f2725a479b55d7c092f054802b90",
+      "skillFolderHash": "8860353c6077f72bf0517aa74fdd46cb214e9009",
       "pluginName": "1natsu-commit",
       "installedAt": "2026-08-03T10:31:31.125Z",
-      "updatedAt": "2026-08-03T10:31:31.125Z"
-    },
-    "1natsu-conventional-commits": {
-      "source": "1natsu-vacation/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
-      "skillPath": "skills/1natsu-conventional-commits/SKILL.md",
-      "skillFolderHash": "9304a00e01f6387453c23ae0ecf0638d8d6a4c23",
-      "pluginName": "1natsu-commit",
-      "installedAt": "2026-08-03T10:31:31.129Z",
-      "updatedAt": "2026-08-03T10:31:31.129Z"
+      "updatedAt": "2026-12-01T22:27:36.035Z",
+      "commit": "9597ccf1c0b02e99a1bc3dbe5e579e6dc9a4e1e4"
     },
     "1natsu-auto-resolve-conflicts": {
       "source": "1natsu-vacation/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
       "skillPath": "skills/1natsu-auto-resolve-conflicts/SKILL.md",
-      "skillFolderHash": "440cc1bf07c56195f4c7fd6d1487a3d20b253bbf",
+      "skillFolderHash": "4b4949c9ab063d547bdb9b1a0024ddc107c6ad26",
       "pluginName": "1natsu-conflicts",
       "installedAt": "2026-08-03T10:31:31.147Z",
-      "updatedAt": "2026-08-03T10:31:31.147Z"
+      "updatedAt": "2026-12-01T22:27:36.161Z",
+      "commit": "9597ccf1c0b02e99a1bc3dbe5e579e6dc9a4e1e4"
     },
     "1natsu-pair-resolve-conflicts": {
       "source": "1natsu-vacation/agent-skills",
@@ -83,50 +77,33 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
       "skillPath": "skills/1natsu-document-harness/SKILL.md",
-      "skillFolderHash": "2beed8959253c3f1cccad1764bbe114c30ec17a3",
+      "skillFolderHash": "fc6e7bc5b2833e2f7dca01404b40985c1998ddd3",
       "pluginName": "1natsu-document-harness",
       "installedAt": "2026-08-03T10:31:31.186Z",
-      "updatedAt": "2026-08-03T10:31:31.186Z"
-    },
-    "1natsu-document-harness-audit": {
-      "source": "1natsu-vacation/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
-      "skillPath": "skills/1natsu-document-harness-audit/SKILL.md",
-      "skillFolderHash": "e6e29e1fa5375a7ed9b24892e46ec3bff76db81d",
-      "pluginName": "1natsu-document-harness",
-      "installedAt": "2026-08-03T10:31:31.198Z",
-      "updatedAt": "2026-08-03T10:31:31.198Z"
-    },
-    "1natsu-document-harness-model": {
-      "source": "1natsu-vacation/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
-      "skillPath": "skills/1natsu-document-harness-model/SKILL.md",
-      "skillFolderHash": "913dc59d93f53f394ee13240e2163c1920305a6f",
-      "pluginName": "1natsu-document-harness",
-      "installedAt": "2026-08-03T10:31:31.209Z",
-      "updatedAt": "2026-08-03T10:31:31.209Z"
+      "updatedAt": "2026-12-01T22:27:36.211Z",
+      "commit": "9597ccf1c0b02e99a1bc3dbe5e579e6dc9a4e1e4"
     },
     "1natsu-create-pr": {
       "source": "1natsu-vacation/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
       "skillPath": "skills/1natsu-create-pr/SKILL.md",
-      "skillFolderHash": "1644e8f20030211c20ad350ec0f92146dc64b19d",
+      "skillFolderHash": "f255a86d13979e3ef299e7b0ab6bc91b2dc95221",
       "pluginName": "1natsu-pr",
       "installedAt": "2026-08-03T10:31:31.215Z",
-      "updatedAt": "2026-08-03T10:31:31.215Z"
+      "updatedAt": "2026-12-01T22:27:36.240Z",
+      "commit": "9597ccf1c0b02e99a1bc3dbe5e579e6dc9a4e1e4"
     },
     "1natsu-pr-review-handler": {
       "source": "1natsu-vacation/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
       "skillPath": "skills/1natsu-pr-review-handler/SKILL.md",
-      "skillFolderHash": "42f0afa8636f7c4f7e5de508f84adf162e27b4e4",
+      "skillFolderHash": "9ff149d9530cb23ad98fa24b167511c99869dd9a",
       "pluginName": "1natsu-pr",
       "installedAt": "2026-08-03T10:31:31.219Z",
-      "updatedAt": "2026-08-03T10:31:31.219Z"
+      "updatedAt": "2026-12-01T22:27:36.264Z",
+      "commit": "9597ccf1c0b02e99a1bc3dbe5e579e6dc9a4e1e4"
     }
   },
   "dismissed": {

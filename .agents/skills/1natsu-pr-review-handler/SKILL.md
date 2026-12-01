@@ -4,7 +4,7 @@ description: GitHubのPRレビューコメントを自律的に読んで判断�
 license: MIT
 metadata:
   author: 1natsu
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # PR Review Handler
@@ -13,10 +13,10 @@ GitHubのPRレビューコメントを自律的に処理する。判断・修正
 
 ## Phase 1: PRの特定
 
-引数があればそれを使う。なければ現在のブランチから自動検出する。
+ユーザーがPR番号やURLを指定していればそれを使う。指定がなければ現在のブランチから自動検出する。
 
 ```bash
-# 引数でPR番号/URLが指定された場合はそれを使う
+# PR番号/URLが指定された場合はそれを使う
 # なければ現在のブランチのPRを取得
 gh pr view --json number,url,title,headRefName,baseRefName,author
 ```
@@ -156,7 +156,9 @@ https://github.com/$REPO/commit/$COMMIT_SHA
 <sub>🤖 by [1natsu-pr-review-handler](https://github.com/1natsu-vacation/agent-skills) | $AI_TOOL ($MODEL_NAME)</sub>
 ```
 
-`$AI_TOOL` と `$MODEL_NAME` は実行環境に合わせる（例: `Claude Code (claude-opus-4-6)`、`Cursor (gpt-4o)` 等）。
+`$AI_TOOL` と `$MODEL_NAME` は実行中のエージェント環境に合わせて埋める。環境から正確な値を取得できない場合は推測せず、以下のようにフォールバックする：
+- モデル識別子が不明な場合: ツール名のみ記載（`| $AI_TOOL`）
+- ツール名も不明な場合: `|` 以降を省略（`<sub>🤖 by [1natsu-pr-review-handler](https://github.com/1natsu-vacation/agent-skills)</sub>`）
 
 ## Phase 8: サマリーコメント投稿
 
@@ -182,7 +184,7 @@ EOF
 )"
 ```
 
-要確認項目がなければ「要確認」セクションは省略する。
+要確認項目がなければ「要確認」セクションは省略する。フッター署名のフォールバック方針は Phase 7 と同じ。
 
 ## よくある注意点
 
