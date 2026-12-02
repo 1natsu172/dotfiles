@@ -106,6 +106,17 @@
       "installedAt": "2026-08-03T10:31:31.219Z",
       "updatedAt": "2026-12-02T16:09:13.356Z",
       "commit": "ab0eed3fa8c57f292a9d4015fc33b5aa76ad4d6f"
+    },
+    "1natsu-refactor-prose": {
+      "source": "1natsu-vacation/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
+      "commit": "ab0eed3fa8c57f292a9d4015fc33b5aa76ad4d6f",
+      "skillPath": "skills/1natsu-refactor-prose/SKILL.md",
+      "skillFolderHash": "936756321ec1005ab70fd5c43bff489aa0a7afbc",
+      "pluginName": "1natsu-refactor",
+      "installedAt": "2026-12-02T16:17:08.175Z",
+      "updatedAt": "2026-12-02T16:17:08.175Z"
     }
   },
   "dismissed": {
