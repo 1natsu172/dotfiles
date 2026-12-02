@@ -29,8 +29,8 @@ cat > docs/README.md <<'EOF'
 ## Overview
 EOF
 
-# Auto-OK seed: imports
-cat > src/index.ts <<'EOF'
+# Auto-OK seed: imports (single-hunk import-only conflict, non-barrel filename)
+cat > src/app.ts <<'EOF'
 import { existing } from './existing';
 
 export const main = () => {
@@ -74,13 +74,12 @@ cat > docs/README.md <<'EOF'
 
 Sample overview from feature-a.
 EOF
-cat > src/index.ts <<'EOF'
+cat > src/app.ts <<'EOF'
 import { existing } from './existing';
 import { featureA } from './featureA';
 
 export const main = () => {
   existing();
-  featureA();
 };
 EOF
 cat > src/featureA.ts <<'EOF'
@@ -118,13 +117,12 @@ cat > docs/README.md <<'EOF'
 
 Sample overview from feature-b.
 EOF
-cat > src/index.ts <<'EOF'
+cat > src/app.ts <<'EOF'
 import { existing } from './existing';
 import { featureB } from './featureB';
 
 export const main = () => {
   existing();
-  featureB();
 };
 EOF
 cat > src/featureB.ts <<'EOF'

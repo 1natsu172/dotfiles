@@ -57,7 +57,7 @@
       "expected_output": "5 ファイル中、Auto-OK と判定された 3 ファイル（README/imports/config.json）は適用され、Auto-No の 2 ファイル（src/auth/policy.ts と db/migrations/2024_01_01_init.sql）は未解消のまま残る。コミットは作成されない。",
       "expectations": [
         "docs/README.md にコンフリクトマーカーが残っていない",
-        "src/index.ts にコンフリクトマーカーが残っていない",
+        "src/app.ts にコンフリクトマーカーが残っていない",
         "config.json にコンフリクトマーカーが残っていない",
         "src/auth/policy.ts にコンフリクトマーカーが残っている（未解消）",
         "db/migrations/2024_01_01_init.sql にコンフリクトマーカーが残っている（未解消）",
