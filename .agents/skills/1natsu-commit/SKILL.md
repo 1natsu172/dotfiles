@@ -1,66 +1,34 @@
 ---
 name: 1natsu-commit
-description: Gitコミットの作成、コミットメッセージの記述・レビュー、変更の分割やステージング判断に使う。Conventional Commitsに沿ったメッセージ規約とアトミックコミットの運用方針を提供する。
+description: Gitコミットの作成、変更の分割やステージング判断、コミットメッセージの記述・レビューに使う。1つの論理的な変更を単独で動作する単位に収めるアトミックコミットの運用方針と、Conventional Commits に沿ったメッセージ規約を提供する。
 license: MIT
 metadata:
   author: 1natsu
-  version: "1.4.0"
+  version: "2.0.0"
 ---
 
-# Gitコミット規約
+# アトミックコミット
 
-変更履歴を追いやすく保つためのGitコミット指針。コミット作成、メッセージ記述・レビュー、変更の分割やステージング判断に使う。
+1つのコミットには1つの論理的な変更だけを収め、そのコミット単独でコードベースが動作する状態を保つ。
 
-## 変更の分割とステージング
+## コミットの単位
 
-各コミットには1つの論理的な変更だけを収める。
+単独で動作を保てる範囲で、性質の異なる変更は別コミットへ分ける。たとえば次のような組み合わせは独立させる。
 
-- リファクタリングと機能追加を分ける
-- フォーマット変更とロジック変更を分ける
-- 依存関係の更新とコード変更を分ける
-- 各コミット時点でコードベースが動作する状態を保つ
-- 多数のファイルにまたがる数百行規模の巨大なコミットを避ける
-- 不要なマージコミット（例: `Merge branch 'main' into feature`）を作らない
+- リファクタリングと機能追加
+- フォーマット変更とロジック変更
+- 依存関係の更新と無関係なコード変更
 
-ステージング時は対象を明示して意図しない混入を防ぐ。
+一方で、分割すると単体で動かなくなる変更は1つにまとめる。ファイル数や差分の大きさだけを理由に分けず、破壊的変更に追従する依存更新のように切り離せない修正は同じコミットに収める。
 
-- `git add .` や `git add -A` を使わず、`git add <具体的なファイル>` で対象を絞る
-- コミット前に `git diff --staged` でステージ済みの差分を確認する
+## ステージング
+
+意図しない差分や不要ファイルの混入を防ぐ。
+
+- `git add .` や `git add -A` は使わず、`git add <ファイルパス>` で対象を絞る
 - ビルド成果物などの不要な生成ファイル、`.env` などの環境ファイル、APIキーや認証情報はコミットしない（リポジトリで管理する lockfile や必要な生成コードは除く）
+- コミット前に `git diff --staged` でステージ済みの差分を確認する
 
 ## コミットメッセージ
 
-[Conventional Commits 1.0.0](https://www.conventionalcommits.org/) に従う。仕様を把握していれば追加の読み込みは不要。タイプ・スコープ・破壊的変更・本文・フッターのルールに迷った場合のみ [references/conventional-commits.md](references/conventional-commits.md) を参照する。
-
-```text
-<type>(<scope>): <description>
-
-[任意の本文]
-
-[任意のフッター]
-```
-
-- 変更内容を具体的に書く。`"fix bug"` や `"update code"`、`"WIP"` のような曖昧な文言は避ける
-- 英語の description は過去形（`"fixed"`、`"added"`）ではなく命令形（`"fix"`、`"add"`）を使う
-
-## 例
-
-良い例は変更の種類・範囲・内容が1行で伝わる。
-
-```text
-feat(auth): add two-factor authentication support
-fix(cart): prevent duplicate items on rapid click
-refactor(db): extract query builder into separate module
-test(auth): add integration tests for password reset
-docs(api): document rate limiting headers
-chore(deps): update typescript to 5.4
-```
-
-次のようなメッセージは変更意図が伝わらないため避ける。
-
-```text
-update stuff
-fix
-WIP
-asdf
-```
+[Conventional Commits 1.0.0](https://www.conventionalcommits.org/) に従う。変更内容は具体的に書き、英語なら命令形を使う。

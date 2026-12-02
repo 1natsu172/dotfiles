@@ -4,7 +4,7 @@ description: GitHubのPRレビューコメントを読み、判断・コード�
 license: MIT
 metadata:
   author: 1natsu
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # PR Review Handler
@@ -98,7 +98,7 @@ gh api --paginate repos/$REPO/issues/$PR_NUMBER/comments \
 
 ## 6. コミットとプッシュ
 
-すべての修正が終わったら、変更したファイルだけを個別に指定してコミット・プッシュする（`git add -A` は使わない）。コミットメッセージは `1natsu-commit` のConventional Commitsルールに従う。
+すべての修正が終わったら、変更したファイルだけを個別に指定してコミット・プッシュする（`git add -A` は使わない）。コミットメッセージはConventional Commitsルールに従う。
 
 ```bash
 git add <修正したファイル>
@@ -182,7 +182,7 @@ gh pr comment $PR_NUMBER --body "$(cat <<'EOF'
 - ...
 
 ---
-<sub>🤖 by [1natsu-pr-review-handler](https://github.com/1natsu-vacation/agent-skills) | <AI_TOOL> (<MODEL_NAME>)</sub>
+<sub>reply by [1natsu-pr-review-handler](https://github.com/1natsu-vacation/agent-skills) | <AI_TOOL> (<MODEL_NAME>)</sub>
 EOF
 )"
 ```
