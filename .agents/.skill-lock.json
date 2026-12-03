@@ -127,6 +127,17 @@
       "skillFolderHash": "dc116a3ebd8cf772e4d0930626f67369bd60399d",
       "installedAt": "2026-12-02T23:04:38.713Z",
       "updatedAt": "2026-12-02T23:04:38.713Z"
+    },
+    "1natsu-rethink": {
+      "source": "1natsu-vacation/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
+      "commit": "2b6a5c3fcfc7f06c48f944766c70700e3ab9045e",
+      "skillPath": "skills/1natsu-rethink/SKILL.md",
+      "skillFolderHash": "2fdaaf6449a5bfc3de889f3d83ebc1acd12ae4ee",
+      "pluginName": "1natsu-refactor",
+      "installedAt": "2026-12-03T19:33:00.694Z",
+      "updatedAt": "2026-12-03T19:33:00.694Z"
     }
   },
   "dismissed": {
@@ -146,7 +157,6 @@
     "opencode",
     "pi",
     "warp",
-    "zed",
-    "claude-code"
+    "zed"
   ]
 }
