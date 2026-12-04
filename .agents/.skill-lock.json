@@ -132,12 +132,12 @@
       "source": "1natsu-vacation/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
-      "commit": "2b6a5c3fcfc7f06c48f944766c70700e3ab9045e",
+      "commit": "3059420a3d6117dbf8cbcc519c5a0755a31ad6bf",
       "skillPath": "skills/1natsu-rethink/SKILL.md",
-      "skillFolderHash": "2fdaaf6449a5bfc3de889f3d83ebc1acd12ae4ee",
+      "skillFolderHash": "0992dfe87b9ff175e0c0f82aa9f9827898977613",
       "pluginName": "1natsu-refactor",
       "installedAt": "2026-12-03T19:33:00.694Z",
-      "updatedAt": "2026-12-03T19:33:00.694Z"
+      "updatedAt": "2026-12-04T10:32:47.828Z"
     }
   },
   "dismissed": {
