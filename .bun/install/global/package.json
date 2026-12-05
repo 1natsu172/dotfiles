@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "@openai/codex": "0.172.0",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "ccstatusline": "2.2.34",
     "dev3000": "0.0.192",
