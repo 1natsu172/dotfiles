@@ -16,6 +16,7 @@ fnox = "latest"
 java = "zulu-17"
 sqlite = "3.54.1"
 python = "3.15.2"
+cloudflare-cf = "latest"
 
 [settings]
 experimental = true

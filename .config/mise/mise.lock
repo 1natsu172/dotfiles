@@ -378,6 +378,12 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x
 checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
 
+[[tools.cloudflare-cf]]
+version = "0.15.0"
+aube = { path = "locks/cloudflare-cf/0.15.0", digest = "sha256:05437ada1b35784ce4604332d4dea0ca6f921b6989903ade06bfc510ad3c8ce0" }
+backend = "npm:cf"
+specifiers = ["latest"]
+
 [[tools.fnox]]
 version = "1.51.0"
 backend = "packslip:github.com/jdx/fnox"
