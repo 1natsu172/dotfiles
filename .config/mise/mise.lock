@@ -6,10 +6,6 @@ lockfile_version = 5
 url = "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda"
 checksum = "sha256:a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068"
 
-[conda-packages.linux-arm64."icu-78.3-py311h3512406_2@c0a10c7ebd82c33a94bf80669094e8e6"]
-url = "https://conda.anaconda.org/conda-forge/linux-aarch64/icu-78.3-py311h3512406_2.conda"
-checksum = "sha256:54d921defd947adb58a90e10203d3bfe6c1f209f5f1a1ad2c6a9f7617f2fb59e"
-
 [conda-packages.linux-arm64."libgcc-16.2.0-h205dda4_7@c0a10c7ebd82c33a94bf80669094e8e6"]
 url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_7.conda"
 checksum = "sha256:eae7a3449d5a3b5351c5427137c076cc3fc826645c7bfc42dc10772b783826f1"
@@ -18,13 +14,9 @@ checksum = "sha256:eae7a3449d5a3b5351c5427137c076cc3fc826645c7bfc42dc10772b78382
 url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_7.conda"
 checksum = "sha256:4406fd67c5beeb99b9372f9bf07aa3e40ca141e337eceebac3ff64aa72799494"
 
-[conda-packages.linux-arm64."libsqlite-3.53.3-h10b116e_0@c0a10c7ebd82c33a94bf80669094e8e6"]
-url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.53.3-h10b116e_0.conda"
-checksum = "sha256:a835400072fb638fb582ee9fc2271169da84cbcad664d28b852610201116027e"
-
-[conda-packages.linux-arm64."libstdcxx-16.2.0-hef695bb_7@c0a10c7ebd82c33a94bf80669094e8e6"]
-url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_7.conda"
-checksum = "sha256:b241a3acfa9cdb1359112864a1241225533c92642de3000d52ae65ef5d3a9786"
+[conda-packages.linux-arm64."libsqlite-3.54.1-hd26f1b6_101@c0a10c7ebd82c33a94bf80669094e8e6"]
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.54.1-hd26f1b6_101.conda"
+checksum = "sha256:61a67f7085f497fa7622c6e1ae8611b8b2796a2eca70dcecc8d9124ca4f0d46b"
 
 [conda-packages.linux-arm64."libzlib-1.3.2-hef77f89_4@c0a10c7ebd82c33a94bf80669094e8e6"]
 url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libzlib-1.3.2-hef77f89_4.conda"
@@ -42,10 +34,6 @@ checksum = "sha256:80167dcf73a96b6d0c1bb2298d7b8b9bc21b27cc5bf56979f9c548b49a4d1
 url = "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda"
 checksum = "sha256:a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068"
 
-[conda-packages.linux-arm64-musl."icu-78.3-py311h3512406_2@c0a10c7ebd82c33a94bf80669094e8e6"]
-url = "https://conda.anaconda.org/conda-forge/linux-aarch64/icu-78.3-py311h3512406_2.conda"
-checksum = "sha256:54d921defd947adb58a90e10203d3bfe6c1f209f5f1a1ad2c6a9f7617f2fb59e"
-
 [conda-packages.linux-arm64-musl."libgcc-16.2.0-h205dda4_7@c0a10c7ebd82c33a94bf80669094e8e6"]
 url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_7.conda"
 checksum = "sha256:eae7a3449d5a3b5351c5427137c076cc3fc826645c7bfc42dc10772b783826f1"
@@ -54,13 +42,9 @@ checksum = "sha256:eae7a3449d5a3b5351c5427137c076cc3fc826645c7bfc42dc10772b78382
 url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_7.conda"
 checksum = "sha256:4406fd67c5beeb99b9372f9bf07aa3e40ca141e337eceebac3ff64aa72799494"
 
-[conda-packages.linux-arm64-musl."libsqlite-3.53.3-h10b116e_0@c0a10c7ebd82c33a94bf80669094e8e6"]
-url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.53.3-h10b116e_0.conda"
-checksum = "sha256:a835400072fb638fb582ee9fc2271169da84cbcad664d28b852610201116027e"
-
-[conda-packages.linux-arm64-musl."libstdcxx-16.2.0-hef695bb_7@c0a10c7ebd82c33a94bf80669094e8e6"]
-url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_7.conda"
-checksum = "sha256:b241a3acfa9cdb1359112864a1241225533c92642de3000d52ae65ef5d3a9786"
+[conda-packages.linux-arm64-musl."libsqlite-3.54.1-hd26f1b6_101@c0a10c7ebd82c33a94bf80669094e8e6"]
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.54.1-hd26f1b6_101.conda"
+checksum = "sha256:61a67f7085f497fa7622c6e1ae8611b8b2796a2eca70dcecc8d9124ca4f0d46b"
 
 [conda-packages.linux-arm64-musl."libzlib-1.3.2-hef77f89_4@c0a10c7ebd82c33a94bf80669094e8e6"]
 url = "https://conda.anaconda.org/conda-forge/linux-aarch64/libzlib-1.3.2-hef77f89_4.conda"
@@ -86,9 +70,9 @@ checksum = "sha256:e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bf
 url = "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda"
 checksum = "sha256:92a0bb350c7be6a4eedcb4e111c60aefd176018e6b1c009a6e025dbe9bbcd758"
 
-[conda-packages.linux-x64."libsqlite-3.53.3-h0c1763c_0@5ccb58a007fe5626d5765256a0c18b6f"]
-url = "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.53.3-h0c1763c_0.conda"
-checksum = "sha256:365376f4815e5e80def2b3462a2419708b7c292da0da85278386c2618621fff4"
+[conda-packages.linux-x64."libsqlite-3.54.1-h0737f62_101@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h0737f62_101.conda"
+checksum = "sha256:c294029f893d05286f1061bbab85b820f1eea73dd859af4bcc619197bcc34810"
 
 [conda-packages.linux-x64."libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda"
@@ -114,9 +98,9 @@ checksum = "sha256:e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bf
 url = "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda"
 checksum = "sha256:92a0bb350c7be6a4eedcb4e111c60aefd176018e6b1c009a6e025dbe9bbcd758"
 
-[conda-packages.linux-x64-baseline."libsqlite-3.53.3-h0c1763c_0@5ccb58a007fe5626d5765256a0c18b6f"]
-url = "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.53.3-h0c1763c_0.conda"
-checksum = "sha256:365376f4815e5e80def2b3462a2419708b7c292da0da85278386c2618621fff4"
+[conda-packages.linux-x64-baseline."libsqlite-3.54.1-h0737f62_101@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h0737f62_101.conda"
+checksum = "sha256:c294029f893d05286f1061bbab85b820f1eea73dd859af4bcc619197bcc34810"
 
 [conda-packages.linux-x64-baseline."libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda"
@@ -142,9 +126,9 @@ checksum = "sha256:e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bf
 url = "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda"
 checksum = "sha256:92a0bb350c7be6a4eedcb4e111c60aefd176018e6b1c009a6e025dbe9bbcd758"
 
-[conda-packages.linux-x64-musl."libsqlite-3.53.3-h0c1763c_0@5ccb58a007fe5626d5765256a0c18b6f"]
-url = "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.53.3-h0c1763c_0.conda"
-checksum = "sha256:365376f4815e5e80def2b3462a2419708b7c292da0da85278386c2618621fff4"
+[conda-packages.linux-x64-musl."libsqlite-3.54.1-h0737f62_101@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h0737f62_101.conda"
+checksum = "sha256:c294029f893d05286f1061bbab85b820f1eea73dd859af4bcc619197bcc34810"
 
 [conda-packages.linux-x64-musl."libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda"
@@ -170,9 +154,9 @@ checksum = "sha256:e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bf
 url = "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda"
 checksum = "sha256:92a0bb350c7be6a4eedcb4e111c60aefd176018e6b1c009a6e025dbe9bbcd758"
 
-[conda-packages.linux-x64-musl-baseline."libsqlite-3.53.3-h0c1763c_0@5ccb58a007fe5626d5765256a0c18b6f"]
-url = "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.53.3-h0c1763c_0.conda"
-checksum = "sha256:365376f4815e5e80def2b3462a2419708b7c292da0da85278386c2618621fff4"
+[conda-packages.linux-x64-musl-baseline."libsqlite-3.54.1-h0737f62_101@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h0737f62_101.conda"
+checksum = "sha256:c294029f893d05286f1061bbab85b820f1eea73dd859af4bcc619197bcc34810"
 
 [conda-packages.linux-x64-musl-baseline."libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda"
@@ -186,9 +170,9 @@ checksum = "sha256:5d46557214ed184381dafe835b7c94a474a1c3b307a08a250b1ea4779b44f
 url = "https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda"
 checksum = "sha256:01b3fe073a66e321970d09e04b388708f8cbdca5cdfbfcb7c9eeb470ad10383d"
 
-[conda-packages.macos-arm64."libsqlite-3.53.3-h1b79a29_0@c1b73878875fcef502c3d18f6926f84c"]
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.53.3-h1b79a29_0.conda"
-checksum = "sha256:a73a8acd97a6599fd6e561514db9f101ca7fd984cdc0cfd91ba74c8aa9dbe067"
+[conda-packages.macos-arm64."libsqlite-3.54.1-h34a968b_101@c1b73878875fcef502c3d18f6926f84c"]
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.54.1-h34a968b_101.conda"
+checksum = "sha256:c49adf700ad17332b938ac627845a3fdc70a0810660d3ec3814de25b156fbf60"
 
 [conda-packages.macos-arm64."libzlib-1.3.2-hd9a3630_4@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-hd9a3630_4.conda"
@@ -202,13 +186,9 @@ checksum = "sha256:7024a48c8c0d0114ed4ab53c76bf9275d50e91ba7cea367a9aead638d3c29
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-h8b90a29_1.conda"
 checksum = "sha256:d6782b430e6dce4fe8c7ac118cd988d5a193eb4a7f60741edfaede58016b6110"
 
-[conda-packages.macos-x64."icu-78.3-py313hbf1d544_2@981feda30d3822e8472ce1f0b2a75abb"]
-url = "https://conda.anaconda.org/conda-forge/osx-64/icu-78.3-py313hbf1d544_2.conda"
-checksum = "sha256:3abd86f3441f143b6b3203c92ae0d88dd8396a8857940af468f1fab854cdae57"
-
-[conda-packages.macos-x64."libsqlite-3.53.3-h8f8c405_0@981feda30d3822e8472ce1f0b2a75abb"]
-url = "https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.53.3-h8f8c405_0.conda"
-checksum = "sha256:84d4af77021ca28e02ff60f396575b921ed1747e459838daa0e73b4724b47953"
+[conda-packages.macos-x64."libsqlite-3.54.1-ha5db789_101@981feda30d3822e8472ce1f0b2a75abb"]
+url = "https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.54.1-ha5db789_101.conda"
+checksum = "sha256:45af47119bf30cd41f661349cef1e93ad8e736d04b617560d0ae8d74d2eb8ffa"
 
 [conda-packages.macos-x64."libzlib-1.3.2-ha1762fc_4@981feda30d3822e8472ce1f0b2a75abb"]
 url = "https://conda.anaconda.org/conda-forge/osx-64/libzlib-1.3.2-ha1762fc_4.conda"
@@ -222,13 +202,9 @@ checksum = "sha256:12c1d676b9a0e8109b576672519312c5428308f3f3d7706f8717e2f536d5d
 url = "https://conda.anaconda.org/conda-forge/osx-64/readline-8.3-h000c2f7_1.conda"
 checksum = "sha256:feb9248a062b7a0738e56339d8c9e87bc9adf8e8c76549fb55b0b2456bec3a57"
 
-[conda-packages.macos-x64-baseline."icu-78.3-py313hbf1d544_2@981feda30d3822e8472ce1f0b2a75abb"]
-url = "https://conda.anaconda.org/conda-forge/osx-64/icu-78.3-py313hbf1d544_2.conda"
-checksum = "sha256:3abd86f3441f143b6b3203c92ae0d88dd8396a8857940af468f1fab854cdae57"
-
-[conda-packages.macos-x64-baseline."libsqlite-3.53.3-h8f8c405_0@981feda30d3822e8472ce1f0b2a75abb"]
-url = "https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.53.3-h8f8c405_0.conda"
-checksum = "sha256:84d4af77021ca28e02ff60f396575b921ed1747e459838daa0e73b4724b47953"
+[conda-packages.macos-x64-baseline."libsqlite-3.54.1-ha5db789_101@981feda30d3822e8472ce1f0b2a75abb"]
+url = "https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.54.1-ha5db789_101.conda"
+checksum = "sha256:45af47119bf30cd41f661349cef1e93ad8e736d04b617560d0ae8d74d2eb8ffa"
 
 [conda-packages.macos-x64-baseline."libzlib-1.3.2-ha1762fc_4@981feda30d3822e8472ce1f0b2a75abb"]
 url = "https://conda.anaconda.org/conda-forge/osx-64/libzlib-1.3.2-ha1762fc_4.conda"
@@ -242,9 +218,9 @@ checksum = "sha256:12c1d676b9a0e8109b576672519312c5428308f3f3d7706f8717e2f536d5d
 url = "https://conda.anaconda.org/conda-forge/osx-64/readline-8.3-h000c2f7_1.conda"
 checksum = "sha256:feb9248a062b7a0738e56339d8c9e87bc9adf8e8c76549fb55b0b2456bec3a57"
 
-[conda-packages.windows-x64."libsqlite-3.53.3-hf5d6505_0@ad2b2c719e3bc119b59a76c9f466fc27"]
-url = "https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.53.3-hf5d6505_0.conda"
-checksum = "sha256:692dfb73a22c873656d5e393b8f1e2b019a3c8a6486c97cb6900552e64e38c25"
+[conda-packages.windows-x64."libsqlite-3.54.1-hf5d6505_101@ad2b2c719e3bc119b59a76c9f466fc27"]
+url = "https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.54.1-hf5d6505_101.conda"
+checksum = "sha256:1f7ddd7d9383cf6ab6ee5a3a84e07a679a8539edc0ddd05fe476ff08142bf742"
 
 [conda-packages.windows-x64."ucrt-10.0.26100.0-h57928b3_0@ad2b2c719e3bc119b59a76c9f466fc27"]
 url = "https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.26100.0-h57928b3_0.conda"
@@ -262,9 +238,9 @@ checksum = "sha256:8291fefd950b3cab8770327ce3db243bb9c6cbe9a4fb9e635dd260bb2bb51
 url = "https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3b_46.conda"
 checksum = "sha256:a4f93f374563607c7411bd1538e49bcfee42f82fb07bfd7891cb692937aafff8"
 
-[conda-packages.windows-x64-baseline."libsqlite-3.53.3-hf5d6505_0@ad2b2c719e3bc119b59a76c9f466fc27"]
-url = "https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.53.3-hf5d6505_0.conda"
-checksum = "sha256:692dfb73a22c873656d5e393b8f1e2b019a3c8a6486c97cb6900552e64e38c25"
+[conda-packages.windows-x64-baseline."libsqlite-3.54.1-hf5d6505_101@ad2b2c719e3bc119b59a76c9f466fc27"]
+url = "https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.54.1-hf5d6505_101.conda"
+checksum = "sha256:1f7ddd7d9383cf6ab6ee5a3a84e07a679a8539edc0ddd05fe476ff08142bf742"
 
 [conda-packages.windows-x64-baseline."ucrt-10.0.26100.0-h57928b3_0@ad2b2c719e3bc119b59a76c9f466fc27"]
 url = "https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.26100.0-h57928b3_0.conda"
@@ -528,9 +504,9 @@ checksum = "sha256:178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1
 url = "https://dl.google.com/go/go1.27.4.windows-amd64.zip"
 
 [[tools."go:github.com/perplexityai/bumblebee/cmd/bumblebee"]]
-version = "0.1.1"
+version = "0.2.0"
 backend = "go:github.com/perplexityai/bumblebee/cmd/bumblebee"
-specifiers = ["v0.1.1"]
+specifiers = ["v0.2.0"]
 
 [[tools.java]]
 version = "zulu-17.70.201.0"
@@ -582,112 +558,112 @@ checksum = "sha256:78865bdbc82b1164e475c36d471f53880250a768385bc8e4132598d75b58b
 url = "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jdk17.0.21.1-win_x64.zip"
 
 [[tools.node]]
-version = "24.23.0"
+version = "26.14.0"
 backend = "core:node"
-specifiers = ["24"]
+specifiers = ["26"]
 
 [tools.node."platforms.linux-arm64"]
-checksum = "sha256:bf65da170e4379961830989f2ae8e56cc537797ff836568da955ea66a267a7fd"
-url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-arm64.tar.gz"
+checksum = "sha256:206121672327663b8b41d73a3a72bd412f4e5d336aad55cbdb3abe4af06787c7"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.gz"
 
 [tools.node."platforms.linux-arm64-musl"]
-checksum = "sha256:e2e982c569bf36632c4ea1588512683479820e85e5bb15918ee1817f269f50e5"
-url = "https://unofficial-builds.nodejs.org/download/release/v24.23.0/node-v24.23.0-linux-arm64-musl.tar.gz"
+checksum = "sha256:3102e33c2381663ffe9fca5627d3ded194e3bb7aaf28ca23426155491baa1d69"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-arm64-musl.tar.gz"
 
 [tools.node."platforms.linux-x64"]
-checksum = "sha256:87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a"
-url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.gz"
+checksum = "sha256:a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz"
 
 [tools.node."platforms.linux-x64-baseline"]
-checksum = "sha256:87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a"
-url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.gz"
+checksum = "sha256:a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz"
 
 [tools.node."platforms.linux-x64-musl"]
-checksum = "sha256:b666e8f21e391b25e6b88624b3a90aa73aab995a9e045f51c7c06564b12bac18"
-url = "https://unofficial-builds.nodejs.org/download/release/v24.23.0/node-v24.23.0-linux-x64-musl.tar.gz"
+checksum = "sha256:fc9dc1fe503d016738415448e8514d163a2db632ba10a96185bfc618f401520c"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-x64-musl.tar.gz"
 
 [tools.node."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:b666e8f21e391b25e6b88624b3a90aa73aab995a9e045f51c7c06564b12bac18"
-url = "https://unofficial-builds.nodejs.org/download/release/v24.23.0/node-v24.23.0-linux-x64-musl.tar.gz"
+checksum = "sha256:fc9dc1fe503d016738415448e8514d163a2db632ba10a96185bfc618f401520c"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-x64-musl.tar.gz"
 
 [tools.node."platforms.macos-arm64"]
-checksum = "sha256:fceeebf57c1f4f18aa6aa92114e60e3a55fa8a31210fffac52a2886b24a957c6"
-url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-darwin-arm64.tar.gz"
+checksum = "sha256:1c65aaa7d4f1a86e3448f09c536ea45f6e23e2ef472390eee080e9a8deb9a1fe"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz"
 
 [tools.node."platforms.macos-x64"]
-checksum = "sha256:fea7684ed898b204119a840a8283e7062eb61c5a185c1965996d2ebfc36ef666"
-url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-darwin-x64.tar.gz"
+checksum = "sha256:beb83702da2b17cef03a9b714ece776ccdc4cc424c21d6403e4f5d12d9a74ce8"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-x64.tar.gz"
 
 [tools.node."platforms.macos-x64-baseline"]
-checksum = "sha256:fea7684ed898b204119a840a8283e7062eb61c5a185c1965996d2ebfc36ef666"
-url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-darwin-x64.tar.gz"
+checksum = "sha256:beb83702da2b17cef03a9b714ece776ccdc4cc424c21d6403e4f5d12d9a74ce8"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-x64.tar.gz"
 
 [tools.node."platforms.windows-x64"]
-checksum = "sha256:7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772"
-url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip"
+checksum = "sha256:3a86e25cddbf8d669289f91130c59ba6b0d4a0f4726a5a1d85f26ea50806920c"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-x64.zip"
 
 [tools.node."platforms.windows-x64-baseline"]
-checksum = "sha256:7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772"
-url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip"
+checksum = "sha256:3a86e25cddbf8d669289f91130c59ba6b0d4a0f4726a5a1d85f26ea50806920c"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-x64.zip"
 
 [[tools.python]]
-version = "3.14.6"
+version = "3.15.2"
 backend = "core:python"
-specifiers = ["3.14.6"]
+specifiers = ["3.15.2"]
 
 [tools.python."platforms.linux-arm64"]
-checksum = "sha256:44f86d58f3bbc1aa6c95ee90f03226e0fdbd22475a98c4410e5a20042b7f40d3"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:ed8f7de4fd83959d83d58b520ef1eba66362215f391b57dc0f06e531053af66d"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-arm64-musl"]
-checksum = "sha256:a5795f2142de95396204f7a43ec7f830cf384ca479a67f6fae820407c432711e"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-aarch64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:18f60eab06c1bee89a55d6fa150b9365701a92b743918d3ef1e0574abc50f4ec"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-aarch64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64"]
-checksum = "sha256:d6254462d5fe066810a472d286861f6a18f66400008bfa9688e202a5672e88cb"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:45b4e4173efa8ffffa57af181517e4d62fed031c26e6dcff7962b356a0e34e21"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64-baseline"]
-checksum = "sha256:d6254462d5fe066810a472d286861f6a18f66400008bfa9688e202a5672e88cb"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:45b4e4173efa8ffffa57af181517e4d62fed031c26e6dcff7962b356a0e34e21"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64-musl"]
-checksum = "sha256:9d5d3101158b5cb692e8468967a344ae5187c90bd7f3608f71e2708accc3be68"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:c6451acb97a6dea3c9f2c2a4c19296b784875371a66666a54d2058ff83ae3eee"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:9d5d3101158b5cb692e8468967a344ae5187c90bd7f3608f71e2708accc3be68"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
+checksum = "sha256:c6451acb97a6dea3c9f2c2a4c19296b784875371a66666a54d2058ff83ae3eee"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-unknown-linux-musl-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
-checksum = "sha256:f4b47659e2da4b97f38cefdf5ad19f0042946099d843cde60de308708e5b1ac5"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-aarch64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "blake3:1f1d8871a12f3fa8b6cb79ebc835227706dc01953997ff7652e6764988012245"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-x64"]
-checksum = "sha256:00a22363402a1a15d4fb1327c8259a91118258d5463d10a97d3e56c1f18195f6"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-x86_64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:509706470d5e0a253d2e1b0c3fecca2d784c2179d39bca328a4b24795ad6de66"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-x64-baseline"]
-checksum = "sha256:00a22363402a1a15d4fb1327c8259a91118258d5463d10a97d3e56c1f18195f6"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-x86_64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:509706470d5e0a253d2e1b0c3fecca2d784c2179d39bca328a4b24795ad6de66"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.windows-x64"]
-checksum = "sha256:19ab713e908d476afbf2b662f72cf6d85c5de6ed44a1b28815ecfbea37b20d54"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
+checksum = "sha256:7090d58def76409618387254c06a0201a2a6edc87c6cda1e3b743d2449293b8b"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.windows-x64-baseline"]
-checksum = "sha256:19ab713e908d476afbf2b662f72cf6d85c5de6ed44a1b28815ecfbea37b20d54"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20260728/cpython-3.14.6+20260728-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
+checksum = "sha256:7090d58def76409618387254c06a0201a2a6edc87c6cda1e3b743d2449293b8b"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2+20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [[tools.ruby]]
@@ -851,21 +827,19 @@ url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808200"
 url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.intoto.jsonl"
 
 [[tools.sqlite]]
-version = "3.53.3"
+version = "3.54.1"
 backend = "conda:sqlite"
-specifiers = ["3.53.3"]
+specifiers = ["3.54.1"]
 
 [tools.sqlite.options]
 channel = "conda-forge"
 
 [tools.sqlite."platforms.linux-arm64"]
-checksum = "sha256:aa38995231e12c2c9ad1d988561ab02fe1e8b397577bfafc94841b9b0e23e40f"
-url = "https://conda.anaconda.org/conda-forge/linux-aarch64/sqlite-3.53.3-hf1c7be2_0.conda"
+checksum = "sha256:34557a27186bee8224bf6d7d1160f52c307b441e016b049ef59eacde27dc0416"
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/sqlite-3.54.1-h363059a_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h10b116e_0@c0a10c7ebd82c33a94bf80669094e8e6",
-    "icu-78.3-py311h3512406_2@c0a10c7ebd82c33a94bf80669094e8e6",
+    "libsqlite-3.54.1-hd26f1b6_101@c0a10c7ebd82c33a94bf80669094e8e6",
     "libgcc-16.2.0-h205dda4_7@c0a10c7ebd82c33a94bf80669094e8e6",
-    "libstdcxx-16.2.0-hef695bb_7@c0a10c7ebd82c33a94bf80669094e8e6",
     "libzlib-1.3.2-hef77f89_4@c0a10c7ebd82c33a94bf80669094e8e6",
     "ncurses-6.6-h2b6f883_1@c0a10c7ebd82c33a94bf80669094e8e6",
     "readline-8.3-ha7194a6_1@c0a10c7ebd82c33a94bf80669094e8e6",
@@ -874,13 +848,11 @@ conda_deps = [
 ]
 
 [tools.sqlite."platforms.linux-arm64-musl"]
-checksum = "sha256:aa38995231e12c2c9ad1d988561ab02fe1e8b397577bfafc94841b9b0e23e40f"
-url = "https://conda.anaconda.org/conda-forge/linux-aarch64/sqlite-3.53.3-hf1c7be2_0.conda"
+checksum = "sha256:34557a27186bee8224bf6d7d1160f52c307b441e016b049ef59eacde27dc0416"
+url = "https://conda.anaconda.org/conda-forge/linux-aarch64/sqlite-3.54.1-h363059a_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h10b116e_0@c0a10c7ebd82c33a94bf80669094e8e6",
-    "icu-78.3-py311h3512406_2@c0a10c7ebd82c33a94bf80669094e8e6",
+    "libsqlite-3.54.1-hd26f1b6_101@c0a10c7ebd82c33a94bf80669094e8e6",
     "libgcc-16.2.0-h205dda4_7@c0a10c7ebd82c33a94bf80669094e8e6",
-    "libstdcxx-16.2.0-hef695bb_7@c0a10c7ebd82c33a94bf80669094e8e6",
     "libzlib-1.3.2-hef77f89_4@c0a10c7ebd82c33a94bf80669094e8e6",
     "ncurses-6.6-h2b6f883_1@c0a10c7ebd82c33a94bf80669094e8e6",
     "readline-8.3-ha7194a6_1@c0a10c7ebd82c33a94bf80669094e8e6",
@@ -889,10 +861,10 @@ conda_deps = [
 ]
 
 [tools.sqlite."platforms.linux-x64"]
-checksum = "sha256:ef17725138fa72aa5a0f8ccace9727831c4b333e39575f78fb5ad1755826b687"
-url = "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.53.3-hbc0de68_0.conda"
+checksum = "sha256:f36a4986a640f89fda0d3b038a80449ee247a879238006cafdd6d38a5c606328"
+url = "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.54.1-h6e79ffa_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h0c1763c_0@5ccb58a007fe5626d5765256a0c18b6f",
+    "libsqlite-3.54.1-h0737f62_101@5ccb58a007fe5626d5765256a0c18b6f",
     "libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f",
     "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
     "readline-8.3-hd6e31c0_1@5ccb58a007fe5626d5765256a0c18b6f",
@@ -902,10 +874,10 @@ conda_deps = [
 ]
 
 [tools.sqlite."platforms.linux-x64-baseline"]
-checksum = "sha256:ef17725138fa72aa5a0f8ccace9727831c4b333e39575f78fb5ad1755826b687"
-url = "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.53.3-hbc0de68_0.conda"
+checksum = "sha256:f36a4986a640f89fda0d3b038a80449ee247a879238006cafdd6d38a5c606328"
+url = "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.54.1-h6e79ffa_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h0c1763c_0@5ccb58a007fe5626d5765256a0c18b6f",
+    "libsqlite-3.54.1-h0737f62_101@5ccb58a007fe5626d5765256a0c18b6f",
     "libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f",
     "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
     "readline-8.3-hd6e31c0_1@5ccb58a007fe5626d5765256a0c18b6f",
@@ -915,10 +887,10 @@ conda_deps = [
 ]
 
 [tools.sqlite."platforms.linux-x64-musl"]
-checksum = "sha256:ef17725138fa72aa5a0f8ccace9727831c4b333e39575f78fb5ad1755826b687"
-url = "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.53.3-hbc0de68_0.conda"
+checksum = "sha256:f36a4986a640f89fda0d3b038a80449ee247a879238006cafdd6d38a5c606328"
+url = "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.54.1-h6e79ffa_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h0c1763c_0@5ccb58a007fe5626d5765256a0c18b6f",
+    "libsqlite-3.54.1-h0737f62_101@5ccb58a007fe5626d5765256a0c18b6f",
     "libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f",
     "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
     "readline-8.3-hd6e31c0_1@5ccb58a007fe5626d5765256a0c18b6f",
@@ -928,10 +900,10 @@ conda_deps = [
 ]
 
 [tools.sqlite."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:ef17725138fa72aa5a0f8ccace9727831c4b333e39575f78fb5ad1755826b687"
-url = "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.53.3-hbc0de68_0.conda"
+checksum = "sha256:f36a4986a640f89fda0d3b038a80449ee247a879238006cafdd6d38a5c606328"
+url = "https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.54.1-h6e79ffa_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h0c1763c_0@5ccb58a007fe5626d5765256a0c18b6f",
+    "libsqlite-3.54.1-h0737f62_101@5ccb58a007fe5626d5765256a0c18b6f",
     "libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f",
     "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
     "readline-8.3-hd6e31c0_1@5ccb58a007fe5626d5765256a0c18b6f",
@@ -941,42 +913,40 @@ conda_deps = [
 ]
 
 [tools.sqlite."platforms.macos-arm64"]
-checksum = "sha256:95482d44bef095da3c63be6e0c66a2e5b66a2a551e11d4c40949c075df13ec2c"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/sqlite-3.53.3-h85ec8f2_0.conda"
+checksum = "sha256:9e36fa9989e80b5966345a6e0a4b08787bf35da9836f57077ab0285db2a39192"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/sqlite-3.54.1-hdb6324b_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h1b79a29_0@c1b73878875fcef502c3d18f6926f84c",
+    "libsqlite-3.54.1-h34a968b_101@c1b73878875fcef502c3d18f6926f84c",
     "libzlib-1.3.2-hd9a3630_4@c1b73878875fcef502c3d18f6926f84c",
     "ncurses-6.6-he64c551_1@c1b73878875fcef502c3d18f6926f84c",
     "readline-8.3-h8b90a29_1@c1b73878875fcef502c3d18f6926f84c",
 ]
 
 [tools.sqlite."platforms.macos-x64"]
-checksum = "sha256:2c0e5f3def3cc45e883e98807a7d737ed03c301b0d5817c77db46a36593d2209"
-url = "https://conda.anaconda.org/conda-forge/osx-64/sqlite-3.53.3-h6775aab_0.conda"
+checksum = "sha256:d7d355559000f26b811daa6caf3489b00d60d48cf4aa3b249556091e983afb41"
+url = "https://conda.anaconda.org/conda-forge/osx-64/sqlite-3.54.1-hdea7a7b_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h8f8c405_0@981feda30d3822e8472ce1f0b2a75abb",
+    "libsqlite-3.54.1-ha5db789_101@981feda30d3822e8472ce1f0b2a75abb",
     "libzlib-1.3.2-ha1762fc_4@981feda30d3822e8472ce1f0b2a75abb",
     "ncurses-6.6-hcc0dc9a_1@981feda30d3822e8472ce1f0b2a75abb",
     "readline-8.3-h000c2f7_1@981feda30d3822e8472ce1f0b2a75abb",
-    "icu-78.3-py313hbf1d544_2@981feda30d3822e8472ce1f0b2a75abb",
 ]
 
 [tools.sqlite."platforms.macos-x64-baseline"]
-checksum = "sha256:2c0e5f3def3cc45e883e98807a7d737ed03c301b0d5817c77db46a36593d2209"
-url = "https://conda.anaconda.org/conda-forge/osx-64/sqlite-3.53.3-h6775aab_0.conda"
+checksum = "sha256:d7d355559000f26b811daa6caf3489b00d60d48cf4aa3b249556091e983afb41"
+url = "https://conda.anaconda.org/conda-forge/osx-64/sqlite-3.54.1-hdea7a7b_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-h8f8c405_0@981feda30d3822e8472ce1f0b2a75abb",
+    "libsqlite-3.54.1-ha5db789_101@981feda30d3822e8472ce1f0b2a75abb",
     "libzlib-1.3.2-ha1762fc_4@981feda30d3822e8472ce1f0b2a75abb",
     "ncurses-6.6-hcc0dc9a_1@981feda30d3822e8472ce1f0b2a75abb",
     "readline-8.3-h000c2f7_1@981feda30d3822e8472ce1f0b2a75abb",
-    "icu-78.3-py313hbf1d544_2@981feda30d3822e8472ce1f0b2a75abb",
 ]
 
 [tools.sqlite."platforms.windows-x64"]
-checksum = "sha256:700391bf405117eb5c766c4b506f23d3a31f56191ca6619d1b8e5c715376bb7f"
-url = "https://conda.anaconda.org/conda-forge/win-64/sqlite-3.53.3-hdb435a2_0.conda"
+checksum = "sha256:85a65ea6663d9c52daaab3e6090429b716298add9b5f77f8b4d9640bf4074869"
+url = "https://conda.anaconda.org/conda-forge/win-64/sqlite-3.54.1-hdb435a2_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-hf5d6505_0@ad2b2c719e3bc119b59a76c9f466fc27",
+    "libsqlite-3.54.1-hf5d6505_101@ad2b2c719e3bc119b59a76c9f466fc27",
     "ucrt-10.0.26100.0-h57928b3_0@ad2b2c719e3bc119b59a76c9f466fc27",
     "vc-14.5-h17caf24_46@ad2b2c719e3bc119b59a76c9f466fc27",
     "vc14_runtime-14.52.37029-h0e191be_46@ad2b2c719e3bc119b59a76c9f466fc27",
@@ -984,10 +954,10 @@ conda_deps = [
 ]
 
 [tools.sqlite."platforms.windows-x64-baseline"]
-checksum = "sha256:700391bf405117eb5c766c4b506f23d3a31f56191ca6619d1b8e5c715376bb7f"
-url = "https://conda.anaconda.org/conda-forge/win-64/sqlite-3.53.3-hdb435a2_0.conda"
+checksum = "sha256:85a65ea6663d9c52daaab3e6090429b716298add9b5f77f8b4d9640bf4074869"
+url = "https://conda.anaconda.org/conda-forge/win-64/sqlite-3.54.1-hdb435a2_101.conda"
 conda_deps = [
-    "libsqlite-3.53.3-hf5d6505_0@ad2b2c719e3bc119b59a76c9f466fc27",
+    "libsqlite-3.54.1-hf5d6505_101@ad2b2c719e3bc119b59a76c9f466fc27",
     "ucrt-10.0.26100.0-h57928b3_0@ad2b2c719e3bc119b59a76c9f466fc27",
     "vc-14.5-h17caf24_46@ad2b2c719e3bc119b59a76c9f466fc27",
     "vc14_runtime-14.52.37029-h0e191be_46@ad2b2c719e3bc119b59a76c9f466fc27",
