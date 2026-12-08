@@ -1,10 +1,6 @@
 [tools]
 node = "24"
 bun = "latest"
-# Global default yarn for projects without a packageManager field. Projects that
-# pin a version via package.json `packageManager` (e.g. yarn@4) override this
-# per-project (see [settings] idiomatic_version_file_enable_tools below).
-yarn = "1"
 ruby = "3.2"
 go = "latest"
 uv = "latest"

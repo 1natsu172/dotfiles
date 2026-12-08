@@ -1064,8 +1064,3 @@ checksum = "sha256:b656d0fee47bfac6d2656743c74131b248aaadcfa7359fa0b0c05b07d8ed5
 url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744048"
 provenance = "github-attestations"
-
-[[tools.yarn]]
-version = "1.22.22"
-backend = "asdf:mise-plugins/mise-yarn"
-specifiers = ["1"]
