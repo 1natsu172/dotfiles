@@ -22,7 +22,7 @@ identity = { provider = "keychain", value = "AGE_IDENTITY" }
 # op 認証用 SA token（実体は Keychain）。env=false で fnox exec の子 env に注入しない（漏れ防止）
 OP_SA_PERSONAL_DEVELOP = { provider = "keychain", value = "OP_SA_PERSONAL_DEVELOP", env = false }
 
-# npm registry token（sync-npmrc --refresh-token で ~/.npmrc に反映）
+# npm registry token（トークン再発行してVaultの中身を変えたら `sync-npmrc --refresh-token` で `~/.npmrc` に反映が必要）
 FLATT_NPM_TOKEN = { provider = "op_personal_develop", value = "op://personal-develop/ut45f4nuxkaoquisyrolp2vqqe/credential" }
 
 # remote MCP token は通常の fnox exec で取得しないよう mcp profile に隔離する。
