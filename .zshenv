@@ -7,11 +7,4 @@ if [[ -n "${ANTIGRAVITY_AGENT:-}" && ! -o interactive && -x /opt/homebrew/bin/mi
   fi
   eval "$(/opt/homebrew/bin/mise hook-env -s zsh)"
   export MISE_SHELL=zsh
-
-  # Load fnox PM wrappers only when ~/.config/fnox/config.toml is readable (i.e. unsandboxed).
-  # Inside Terminal Sandbox, fnox/op cannot access Keychain or network, so local PM commands
-  # (e.g. `bun test`) stay unwrapped while unsandboxed registry installs get FLATT_NPM_TOKEN.
-  if [[ -r "$HOME/.config/fnox/config.toml" && -r "$HOME/dotfiles/bin/fnox-wrappers.sh" ]]; then
-    . "$HOME/dotfiles/bin/fnox-wrappers.sh"
-  fi
 fi

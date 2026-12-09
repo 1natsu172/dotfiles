@@ -26,7 +26,7 @@ header="${2:-Authorization}"
 scheme="${3-Bearer }" # 既定は 'Bearer '。明示的に '' を渡せば scheme 無し（生 token）
 
 # mcp profile から単一 secret を解決する。
-#   --profile mcp: MCP 用 token は mcp profile に置き、npm 等の default `fnox exec` の解決スコープから隔離。
+#   --profile mcp: MCP 用 token は mcp profile に置き、通常の `fnox exec` の解決スコープから隔離。
 #   --no-defaults は付けない: default [secrets] を継承して provider 認証用 SA token(OP_SA) を解決させる
 #     （各 profile での OP_SA 再宣言を不要にするため。fnox get は要求 secret ＋ その認証依存のみ解決し、
 #      FLATT 等 default の他 secret は巻き込まない）。

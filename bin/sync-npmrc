@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# Sync user-level npm settings even before Homebrew and fnox are installed.
+set -euo pipefail
+umask 077
+
+refresh=0
+if [[ $# == 1 && $1 == --refresh-token ]]; then
+	refresh=1
+elif [[ $# != 0 ]]; then
+	echo "Usage: sync-npmrc [--refresh-token]" >&2
+	exit 2
+fi
+
+root=$(cd "$(dirname "$0")/.." && pwd -P)
+template="$root/templates/npmrc"
+dest="$HOME/.npmrc"
+lock="$dest.sync.lock"
+mkdir "$lock" || exit 1
+trap 'rm -f "$lock/npmrc"; rmdir "$lock"' EXIT
+trap 'exit 1' HUP INT TERM
+
+# The old dotfiles link may already be dangling after a pull.
+if [[ -L $dest && $(readlink "$dest") != "$HOME/dotfiles/.npmrc" ]]; then
+	echo "Unexpected ~/.npmrc symlink. Check its target before syncing." >&2
+	exit 1
+fi
+current=/dev/null
+if [[ -e $dest ]]; then
+	[[ -f $dest && -r $dest ]] || exit 1
+	current=$dest
+	if [[ -L $dest ]] && cmp -s "$template" "$dest"; then
+		current=/dev/null
+	fi
+fi
+
+# Pass the secret on stdin so it never appears in process arguments.
+fetch_token() {
+	if [[ $refresh == 1 ]]; then
+		fnox -c "$HOME/.config/fnox/config.toml" get FLATT_NPM_TOKEN --refresh
+	fi
+}
+
+# npm login and npm config set can strip comment markers. Match current keys
+# directly so other credentials survive and managed settings are not duplicated.
+# The previous key list is only needed to retire settings removed from the template.
+fetch_token | awk -v refresh="$refresh" '
+	function key(line) {
+		if (line ~ /^[[:space:]]*[;#]/ || !index(line, "=")) return ""
+		sub(/=.*/, "", line)
+		gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+		return line
+	}
+	BEGIN {
+		auth = "//npm.flatt.tech/:_authToken"
+		placeholder = "${FLATT_NPM_TOKEN}"
+		notice = "; 次の行は sync-npmrc が自動生成した管理キーの一覧です。同期に使うため、編集・削除しないでください。"
+		hint = "; 一覧にないキーはこのファイルに直接追記できます。次回の同期後も残ります。"
+		marker = "; dotfiles keys:"
+		header = marker
+	}
+	source == "template" {
+		name = key($0)
+		if (name == "") next
+		if (name in managed) duplicate = 1
+		managed[name] = 1
+		header = header " " name
+		settings[++count] = $0
+		if ($0 == auth "=" placeholder) tokenLine = count
+		next
+	}
+	source == "current" {
+		if ($0 == notice || $0 == hint) next
+		if (index($0, marker " ") == 1) {
+			$0 = substr($0, length(marker) + 2)
+			for (i = 1; i <= NF; i++) managed[$i] = 1
+			next
+		}
+		if (key($0) == auth && !refresh) {
+			token = $0
+			sub(/^[^=]*=[[:space:]]*/, "", token)
+			sub(/[[:space:]]+$/, "", token)
+			if (token == placeholder) token = ""
+		}
+		previous[++lines] = $0
+		next
+	}
+	source == "fnox" { token = $0; fetched++ }
+	END {
+		if (!tokenLine || duplicate || (refresh && (fetched != 1 || !length(token))) ||
+		    (length(token) && token !~ /^[a-zA-Z0-9._~+\/-]+=*$/)) {
+			print "Invalid npmrc template or registry token" > "/dev/stderr"
+			exit 1
+		}
+		print notice
+		print header
+		print hint
+		for (i = 1; i <= count; i++) {
+			if (i == tokenLine) {
+				if (length(token)) print auth "=" token
+			} else print settings[i]
+		}
+		for (i = 1; i <= lines; i++)
+			if (!(key(previous[i]) in managed)) print previous[i]
+	}
+' source=template "$template" source=current "$current" source=fnox - >"$lock/npmrc"
+
+if [[ ! -L $dest && -f $dest ]] && cmp -s "$lock/npmrc" "$dest" && [[ $(stat -f %Lp "$dest") == 600 ]]; then
+	echo "$dest unchanged"
+else
+	mv -f "$lock/npmrc" "$dest"
+	echo "$dest updated"
+fi

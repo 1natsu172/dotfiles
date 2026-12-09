@@ -380,7 +380,7 @@
         "~/.kube",
         "~/.docker",
         "~/dotfiles/.gitconfig",
-        "~/dotfiles/.npmrc",
+        "~/.npmrc",
         "~/dotfiles/.bashrc",
         "~/dotfiles/.zshrc",
         "~/dotfiles/.zshenv",

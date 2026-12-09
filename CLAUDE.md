@@ -8,8 +8,8 @@ macOS の個人 dotfiles。`install.sh` が各設定を `~` へ symlink する�
 |---|---|
 | `.claude/settings.json`（permissions / sandbox / hooks） | [docs/claude-code-security.md](./docs/claude-code-security.md) |
 | `.claude/rules/` の `paths` | [docs/claude-code-instruction-loading.md](./docs/claude-code-instruction-loading.md) |
-| `.npmrc`・`.bunfig.toml`・pnpm の config | [docs/supply-chain-defenses.md](./docs/supply-chain-defenses.md) |
-| fnox の config・npm 系ラッパー・MCP の認証 | [docs/fnox-token-management.md](./docs/fnox-token-management.md) |
+| `templates/npmrc`・`.bunfig.toml`・pnpm の config | [docs/supply-chain-defenses.md](./docs/supply-chain-defenses.md) |
+| fnox の config・`bin/sync-npmrc`・MCP の認証 | [docs/fnox-token-management.md](./docs/fnox-token-management.md) |
 | `lefthook.yml` の gitleaks | [docs/token-leak-prevention.md](./docs/token-leak-prevention.md) |
 | `config.fish`・`.zshrc`・`.zshenv`・`.zprofile`・`.bashrc`・mise の `[env]` | [docs/shell-env-management.md](./docs/shell-env-management.md)、[docs/herdr-session-lifecycle.md](./docs/herdr-session-lifecycle.md) |
 | `Brewfile` | [docs/homebrew-maintenance-ops.md](./docs/homebrew-maintenance-ops.md) |

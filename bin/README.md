@@ -13,8 +13,7 @@ bin/
 ├── gwte                           # Git Worktree 一括コマンド実行
 ├── sample-script.sh               # gwte 動作確認用サンプル
 ├── credential-helper.sh           # git の credential helper（sandbox 下の store を no-op 化）
-├── install-fnox-shell-wrappers    # fnox シェル関数ラッパーの生成（冪等）
-├── fnox-wrappers.sh               # ↑の生成物。PM を `fnox exec` で包む POSIX 関数
+├── sync-npmrc                     # ~/.npmrc の同期
 ├── fnox-mcp-bridge                # remote(HTTP) MCP を `fnox proxy run` 経由で stdio 起動するランチャー
 ├── parallel-video-download        # → video-utils/ への symlink
 ├── setup-scripts/
@@ -60,11 +59,9 @@ macOS 同梱の `/bin/bash` は 3.2 固定なので、Brewfile で bash 5 を入
 
 - `claude-utils/` 配下・`fnox-mcp-bridge`: AI エージェント（Claude Code / Antigravity / Codex）の hooks・`headersHelper`・MCP ランチャー。設定ファイルから絶対パスで起動されるため、PATH は呼び出し元プロセス次第になる。GUI から起動された場合は `/usr/bin:/bin` だけになり `/bin/bash` に落ちる
 - `credential-helper.sh`: git が呼ぶ。`#!/bin/sh` で POSIX の範囲に留める
-- `install-fnox-shell-wrappers` と repo ルートの `install.sh`: README のセットアップ手順で
+- `sync-npmrc` と repo ルートの `install.sh`: README のセットアップ手順で
   `brew bundle` より前に走る。新規マシンではまだ bash 5 が存在しない
 - `sample-script.sh` と `difiti`: bash 4 以降の機能を使わないので、要求を上げる理由がない
-
-`fnox-wrappers.sh` は fish / zsh / bash の rc から source される生成物なので POSIX 関数のみ。
 
 **shellcheck は zsh を扱えない**（`SC1071` で拒否）。zsh で書くと静的検査が効かなくなるので、
 **zsh 固有の機能が要らないなら bash で書く**。禁止はしておらず必要なら置ける（lint は shebang
@@ -162,17 +159,25 @@ keychain 書き込みを拒否して `fatal: failed to store:` を毎回吐く�
   プロンプトにフォールバックして**ハングする**
 - 判断の背景は [docs/claude-code-security.md](../docs/claude-code-security.md) の「git」節（`D7`）
 
+## sync-npmrc
+
+`install.sh` は [テンプレート](../templates/npmrc) から `~/.npmrc` を生成する。テンプレートの編集後や `git pull` で変更を取り込んだ後は `bin/sync-npmrc` で反映する。pre-commit はテンプレートをステージしたときに同期手順を表示する。
+
+通常の同期は既存の Flatt トークンを再利用し、未設定なら認証行を省く。初回認証と更新には [`--refresh-token` を使う](../docs/fnox-token-management.md#npm-レジストリの認証)。
+
+- **個別設定**は `~/.npmrc` に直接追記できる。先頭の `; dotfiles keys:` 一覧にないキーは、別レジストリへの `npm login` で追加された認証情報も含め、同期後も残る。
+- **管理対象の設定**はテンプレートに 1 行 1 件の `key=value` で書く。認証行は `//npm.flatt.tech/:_authToken=${FLATT_NPM_TOKEN}` とし、実トークンは書かない。後から追加したキーも同期時にテンプレートの値が優先される。
+- **自動生成された `; dotfiles keys:` 行は編集・削除しない。** 前回の一覧と照合して、テンプレートから削除したキーを `~/.npmrc` からも取り除く。`npm config set` や `npm login` でコメントが消えた場合、次の同期で一覧は再生成されるが、すでにテンプレートから消えたキーは判別できない。廃止した設定が残っていないか確認する。
+
+旧設定の `~/dotfiles/.npmrc` を指す symlink は、リンク切れでも同期時に通常ファイルに置き換わる。古い関数が残るシェルやエージェントは起動し直す。
+
+強制終了で `~/.npmrc.sync.lock` が残った場合は、同期プロセスの終了を確認してから中の一時ファイルとディレクトリを削除し、再実行する。
+
 ## fnox（秘匿情報の注入）
 
-パッケージマネージャ（npm/yarn/pnpm/bun 等）を `fnox exec` で包み、registry token を呼び出しごとに
-ツールの env にだけ注入するシェル関数ラッパー。PATH shim ではなく**各シェルが読むファイルのシェル関数**で配る。
+### fnox-mcp-bridge
 
-- **install-fnox-shell-wrappers**: 単一の `TOOLS` 列（このスクリプト内が唯一の真実）から、各シェル用の
-  ラッパーファイルを冪等に生成する。生成物は `bin/fnox-wrappers.sh`（zsh/bash が `source`）と
-  `.config/fish/conf.d/fnox-wrappers.fish`（fish が自動 source）。hand-maintained な rc は触らない。
-- **fnox-wrappers.sh**: 上記の生成物。`npm() { fnox exec -- npm "$@"; }` 形式の POSIX 関数。
-  `command <tool>` で bypass、版解決は mise に委譲。
-- **fnox-mcp-bridge**: Streamable HTTP な remote MCP を `fnox proxy run --sandbox` 経由で stdio 起動するランチャー（Antigravity / Codex 向け）。本体は `node-scripts/src/mcp-stdio-http-bridge.ts`。
+Streamable HTTP な remote MCP を `fnox proxy run --sandbox` 経由で stdio 起動するランチャー（Antigravity / Codex 向け）。本体は `node-scripts/src/mcp-stdio-http-bridge.ts`。
 
 設計判断・追加手順・障害時の回避は [docs/fnox-token-management.md](../docs/fnox-token-management.md) を参照。
 

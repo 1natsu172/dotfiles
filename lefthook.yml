@@ -4,7 +4,7 @@
 # 切っている理由は AI エージェントの sandbox 固有の事情: docs/claude-code-security.md の `D16`。
 no_auto_install: true
 
-# pre-commit は shell の lint と秘匿情報の検査の 2 つ。lint の実体は mise のファイルタスク
+# pre-commit で shell の lint、秘匿情報の検査、npmrc の更新通知を行う。lint の実体は mise のファイルタスク
 # （mise-tasks/lint/shell）で、ここは起動と対象の絞り込みだけを担う。
 #
 # lefthook 本体は `lefthook install` が生成する .git/hooks/pre-commit が mise の install
@@ -33,3 +33,6 @@ pre-commit:
     # --verbose がないと検出箇所が出ず件数だけになる。
     - name: secret-scan
       run: mise x -- gitleaks git --pre-commit --staged --redact --verbose --no-banner
+    - name: npmrc-reminder
+      glob: "templates/npmrc"
+      run: echo 'npmrc テンプレートが変更されました。コミット後に bin/sync-npmrc を実行してください。'

@@ -44,14 +44,14 @@
 | クラス | 例 | 書き方 |
 |--------|-----|--------|
 | A. read も write も禁止 | `~/.ssh` `~/.aws` `~/.kube` `~/.gnupg/private-keys-v1.d` `~/dotfiles/.config/{gh,op,1Password}` | `Read(~/dir/**)` と `Edit(~/dir/**)`。sandbox の `denyRead` / `denyWrite` にも並べる |
-| B. 公開 dotfile | `~/dotfiles/.gitconfig` `~/dotfiles/.npmrc` | `Edit(...)` だけ。sandbox の `denyWrite` にも並べる |
+| B. ツールが読み取る設定 | `~/dotfiles/.gitconfig` `~/.npmrc` | `Edit(...)` だけ。sandbox の `denyWrite` にも並べる |
 | C. 改ざん防止 | `~/dotfiles/{.bashrc,.zshrc,.zshenv,.zprofile}` `~/dotfiles/.config/fish` gpg の conf | `Edit(...)`。sandbox の `denyWrite` にも並べる |
 | D. どこにあっても read も write も禁止 | `*.pem` `*.key` `id_rsa` など秘密鍵 | `Read(//**/X)` と `Edit(//**/X)` |
 | E. どこにあっても write を禁止 | `.env` `.env.*` `secrets/**` `*secret*` `*credential*` `*auth*.{json,toml,yaml,yml}` | `Edit(//**/X)` |
 | F. ツールの認証ファイル | `~/dotfiles/.codex/auth.json` `~/dotfiles/.config/{gh,op}` | E に加えて `Read(...)`。`sandbox.credentials.files` は使わない |
 
-- 公開 dotfile の read を開けているのは、`.npmrc` のサプライチェーン設定を npm / pnpm の subprocess に読ませる必要があるため。`.gitconfig` は公開しているもので秘匿の価値がない。write は塞ぐ。`.npmrc` は registry のすり替えや `min-release-age` の削除、`.gitconfig` は alias や `core.sshCommand` によるコード実行につながる
-- read を開けたファイルに平文の秘匿情報を置かない。token は `${VAR}` で参照し、実体は fnox で注入する（[fnox-token-management.md](./fnox-token-management.md)）
+- `~/.npmrc` は npm・pnpm・Bun が読み取るため read を許可する。Flatt の個人用トークンや `npm login` で追加された認証情報も sandbox 内から読める。registry のすり替えや `min-release-age` の削除を防ぐため write を禁止する。認証の更新は [fnox の運用手順](./fnox-token-management.md) を参照。
+- `.gitconfig` は公開している。alias や `core.sshCommand` の書き換えによるコード実行を防ぐため write を禁止する。
 - 秘密鍵の `*.key` / `*.pem` は秘密鍵以外も巻き込む。CA バンドルだけは read を個別に開けている（「sandbox 内で TLS を通す」）
 - 認証ファイルは名前が揃わないので個別に列挙せず、パターンで塞ぐ。`*auth*` は拡張子を設定形式に絞らないと `useAuth.tsx` などソースまで巻き込む。`*secret*` と `*credential*` は markdown の名前にも当たるので、doc のファイル名にこれらの語を入れない
 - read まで塞ぐのは認証ファイルだけにする。名前のパターンで read を止めると test fixture まで読めなくなる
@@ -134,7 +134,6 @@ fnox が呼ぶ op も Go 製で、Seatbelt の中では TLS 検証に失敗す�
 
 - 除外するのは `op *` ではなく `fnox *`。`excludedCommands` は Claude が送るコマンド文字列の先頭に当たるので、子プロセスの op は名前では捕まらない
 - `fnox get *` と `fnox export *` は値を出力するので deny。`fnox exec` は値を出さずに子プロセスへ注入するだけなので許可する
-- シェル関数のラッパー経由の `npm install` は送信文字列が `npm ...` なので sandbox 内に残り、401 になる。token が要る操作は `fnox exec -- <pm> ...` と打つ（`.claude/rules/sandbox-excluded-commands.md`）。`npm *` を丸ごと除外するより範囲が狭く、token の要らない install は sandbox に残せる
 - 原因は Go と Seatbelt の TLS 検証で、通信先の許可ではない。`allowedDomains` に足しても `SSL_CERT_FILE` を設定しても直らない
 
 ### hunk

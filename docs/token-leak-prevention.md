@@ -2,18 +2,15 @@
 
 pre-commit で gitleaks が staged の差分を検査する（`lefthook.yml` の `secret-scan`）。dotfiles は公開リポジトリなので、追跡対象のファイルへ書き込まれた認証トークンを止める。
 
-## 想定している書き込み
+## ログイン時の書き込み
 
-| 操作 | 書き込み先（追跡対象） | 書き込まれる形 |
-| --- | --- | --- |
-| `npm login` | `.npmrc`（`~/.npmrc` から symlink） | `//registry.npmjs.org/:_authToken=npm_…` |
-| `pnpm login`（pnpm 12） | `.config/pnpm/config.yaml`（`~/.config/pnpm/` とハードリンク） | `_auth:` 配下の入れ子 YAML の `authToken: npm_…` |
+`npm login` が認証情報を追記する `~/.npmrc` はホーム直下の通常ファイルで、Git の追跡対象外。リポジトリで管理する [テンプレート](../templates/npmrc) にはプレースホルダーだけを置く。更新手順は [fnox の運用手順](./fnox-token-management.md) を参照。
 
-npm login のトークンは 2 時間で失効するセッショントークンなので、管理せずに publish のたびに login し、書き込まれた行をコミットしない運用にしている。gitleaks はその取りこぼしを止める。
+`pnpm login` などで追跡中の `.config/pnpm/config.yaml` に `_auth` 配下の `authToken` が書き込まれた場合や、テンプレートに誤って npm のトークンを貼り付けた場合は、pre-commit で検査する。
 
 ## 既定ルールで足りる
 
-上の 2 形式は `npm-access-token`、`npm_` 接頭辞のない旧形式は `generic-api-key` で検出し、`${VAR}` の env 参照は検出しない（gitleaks 8.30.1 で確認）。そのため `.gitleaks.toml` は置いていない。
+npm の `npm_` 接頭辞付きのトークンは `npm-access-token`、`npm_` 接頭辞のない旧形式は `generic-api-key` で検出し、`${VAR}` の env 参照は検出しない（gitleaks 8.30.1 で確認）。そのため `.gitleaks.toml` は置いていない。
 
 置くときは次の 2 点に注意する。
 

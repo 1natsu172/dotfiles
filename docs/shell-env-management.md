@@ -34,7 +34,6 @@ AI エージェントの非対話シェルは `.zshrc` を読まないため、�
 
 - `ANTIGRAVITY_AGENT` かつ非対話（`! -o interactive`）に限定して `mise hook-env -s zsh` を実行し、親 fish 由来の `__MISE_DIFF` を解除して cwd のバージョンと `[env]` へ切り替える（`MISE_SHELL=zsh` に揃える）
 - `~/.config/mise/config.toml` の読み取り可否（`-r`）をガードに置く。sandbox で config が遮断された状態で `hook-env` が走ると、継承済みのグローバル環境変数を `unset` してしまうため
-- 同様に `-r ~/.config/fnox/config.toml` をガードにして `bin/fnox-wrappers.sh` を読み込む（詳細: [fnox-token-management.md](./fnox-token-management.md)）
 - Terminal Sandbox に必要な Global Permissions は [README.md](../README.md#antigravity-20) を参照（`~/.gemini/config/config.json` はアプリが自動書き換えするため追跡対象外、`.gemini/` 配下は `mcp_config.json` のみ追跡）
 
 ### Claude Code
@@ -64,5 +63,5 @@ for p in $PATH; test -d $p; or echo "missing: $p"; end   # 存在しないエン
 
 - 設定から消したのに残るなら herdr を疑う（[herdr-session-lifecycle.md](./herdr-session-lifecycle.md)）
 - universal variable は `config.fish` から消しても残るため `set -U --erase <name>` で消す
-- Claude Code は起動時の `.zshrc` スナップショットを使うため、`.zshrc` や fnox ラッパーを変えたら再起動する
+- Claude Code は起動時の `.zshrc` スナップショットを使うため、`.zshrc` を変えたら再起動する
 - `/usr/libexec/java_home` は sandbox 内では JVM を検出できないため sandbox 外で確認する

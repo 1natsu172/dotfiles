@@ -117,13 +117,6 @@ if type -q eza
     alias lta=eta
 end
 
-## package managers
-#-----------------------------------------------------------------------------
-## npm/yarn/pnpm/bun は conf.d/fnox-wrappers.fish の関数（`fnox exec` ラッパー）で
-## token 注入する。版解決は mise（package.json の packageManager を per-project）。
-## ラッパーは bin/install-fnox-shell-wrappers が配布。詳細は
-## docs/fnox-token-management.md「注入機構」。
-
 # cargo
 #-----------------------------------------------------------------------------
 # NOTE: rustup.fish で設定している

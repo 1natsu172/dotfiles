@@ -25,14 +25,12 @@ if [[ -d "${DOT_DIRECTORY}/bin" ]]; then
 	echo "$(tput setaf 3)Made bin scripts executable$(tput sgr0)"
 fi
 
-# Deploy fnox shell wrappers (npm/yarn/bun/... -> `fnox exec` functions in each rc). Idempotent.
-if [[ -x "${DOT_DIRECTORY}/bin/install-fnox-shell-wrappers" ]]; then
-	if "${DOT_DIRECTORY}/bin/install-fnox-shell-wrappers"; then
-		echo "$(tput setaf 3)Deployed fnox shell wrappers$(tput sgr0)"
-	else
-		echo "$(tput setaf 1)Failed to deploy fnox shell wrappers$(tput sgr0)" >&2
-		exit 1
-	fi
+# Reuse existing credentials. A fresh machine can use the anonymous registry.
+if "${DOT_DIRECTORY}/bin/sync-npmrc"; then
+	echo "$(tput setaf 3)Synced ~/.npmrc$(tput sgr0)"
+else
+	echo "$(tput setaf 1)Failed to sync ~/.npmrc$(tput sgr0)" >&2
+	exit 1
 fi
 
 echo "$(tput setaf 2)Deploy dotfiles complete!. ✔︎$(tput sgr0)"
