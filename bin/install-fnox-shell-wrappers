@@ -66,7 +66,7 @@ write_file() {
 # printf formats written verbatim into the generated wrapper files, not expanded here.
 # shellcheck disable=SC2016
 write_file "${DOT_DIRECTORY}/bin/fnox-wrappers.sh" \
-	"$(emit '%s() { fnox exec -- %s "$@"; }\n')"
+	"$(emit '%s() { fnox exec --only FLATT_NPM_TOKEN -- %s "$@"; }\n')"
 # shellcheck disable=SC2016
 write_file "${DOT_DIRECTORY}/.config/fish/conf.d/fnox-wrappers.fish" \
-	"$(emit 'function %s; fnox exec -- %s $argv; end\n')"
+	"$(emit 'function %s; fnox exec --only FLATT_NPM_TOKEN -- %s $argv; end\n')"
