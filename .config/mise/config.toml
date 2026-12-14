@@ -14,8 +14,8 @@ fnox = "latest"
 # https://github.com/perplexityai/bumblebee Check exposure to known software supply-chain compromises.
 "go:github.com/perplexityai/bumblebee/cmd/bumblebee" = "v0.2.0"
 java = "zulu-17"
-sqlite = "3.54.1"
-python = "3.15.2"
+sqlite = "3.55.0"
+python = "3.15.3"
 cloudflare-cf = "latest"
 
 [settings]
