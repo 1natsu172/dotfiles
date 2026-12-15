@@ -21,6 +21,13 @@ oxfmt = "latest"
 
 [settings]
 experimental = true
+
+# Only use releases that are at least minimum age old (e.g., "24h", "48h", "7d")
+# --- How to bypass temporarily ---
+# 1. CLI flag OR Env var: `mise … --minimum-release-age=0s` or `MISE_MINIMUM_RELEASE_AGE=0s mise …`
+# 2. Exact pin: Specify an exact version (e.g., node@22.5.0)
+minimum_release_age = "3d"
+
 # Read package.json `packageManager` / `devEngines.packageManager` and node's
 # `.nvmrc` / `.node-version` as idiomatic version files, so mise resolves the
 # project-pinned version per-project (the corepack replacement; node also auto-
