@@ -612,6 +612,12 @@ url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53"
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 
+[[tools.oxfmt]]
+version = "0.82.0"
+aube = { path = "locks/oxfmt/0.82.0", digest = "sha256:e6bc909c647bae25cc737d11c27fdde46a28f36a1d1cfa1739a65a851677efcf" }
+backend = "npm:oxfmt"
+specifiers = ["latest"]
+
 [[tools.python]]
 version = "3.15.3"
 backend = "core:python"

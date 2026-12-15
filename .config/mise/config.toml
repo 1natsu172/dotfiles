@@ -17,6 +17,7 @@ java = "zulu-17"
 sqlite = "3.55.0"
 python = "3.15.3"
 cloudflare-cf = "latest"
+oxfmt = "latest"
 
 [settings]
 experimental = true
@@ -46,7 +47,6 @@ idiomatic_version_file_enable_tools = [
 # enable lock file: https://mise.jdx.dev/dev-tools/mise-lock.html#overview
 lockfile = true
 lockfile_mode = "generate"
-
 
 [env]
 # Make XDG-aware tools (e.g. pnpm 11+ -> ~/.config/pnpm/config.yaml) use ~/.config
