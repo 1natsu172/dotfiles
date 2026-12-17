@@ -18,6 +18,8 @@ sqlite = "3.55.0"
 python = "3.15.3"
 cloudflare-cf = "latest"
 oxfmt = "latest"
+"pypi:awslabs/automated-security-helper" = { version = "3.8.1", python = "3.12" }
+gitleaks = "latest"
 
 [settings]
 experimental = true
