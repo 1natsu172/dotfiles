@@ -1,10 +1,10 @@
 ---
 name: 1natsu-pair-resolve-conflicts
-description: Git コンフリクト解消を人間とペアで進める協調スキル。merge / rebase / cherry-pick / stash pop の衝突時に、コミット履歴と変更経緯を解説しながら1つずつ人間の承認を得て解消する。両側の機能を壊さない統合案を前提とし、stale な PR（mergeable:false）の未衝突状態からも承認後に base 追従して開始できる。「コンフリクト解消しよう」「一緒にコンフリクト直そう」「conflict resolve」「stale な PR を base 追従して一緒に解消」などの依頼時や、AI がコンフリクトを検知したときに使う。自動で一括解消・コミットせず、必ず対話しながら進める。
+description: Git コンフリクト解消を人間とペアで進める協調スキル。merge / rebase / cherry-pick / stash pop の衝突時に、コミット履歴と変更経緯を解説しながら1つずつ人間の承認を得て解消する。両側の機能を壊さない統合案を前提とし、stale な PR（mergeable:false）の未衝突状態からも承認後に base 追従して開始できる。「一緒にコンフリクト解消しよう」「1つずつ確認しながら直そう」「pair resolve」「stale な PR を base 追従して一緒に解消」など、対話的に承認を取りながら進めたい依頼で使う。自動で一括解消・コミットせず、必ず対話しながら進める。
 license: MIT
 metadata:
   author: 1natsu
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Pair Resolve Conflicts（ペアコンフリクト解消）
@@ -64,8 +64,6 @@ auto モードと異なり、**fetch や merge を実行する前に必ず人間
 3. **承認後の追従実行**: 既定は `git fetch <remote> <base>` → `git merge <remote>/<base>` とする（force-push 不要で PR レビュー履歴が維持されるため）。**該当する remote がない環境では fetch を省き、ローカルの base ブランチを直接取り込む（`git merge <base>`）。** ローカル base もなければ人間に確認する。
    - 衝突なしで完了したら、追従完了を報告して終了する（解消対象なし）。
    - 衝突が発生したら、Phase 0 に合流する。
-
-追従戦略の根拠や base 検出の詳細は、姉妹スキル `1natsu-auto-resolve-conflicts` が同梱されていれば `references/stale-pr-follow.md` を共通知識として参照してよい（単体導入時は本ファイルの手順で完結する）。
 
 ### Phase 0: 状況把握
 
@@ -177,7 +175,7 @@ git diff
 2. **全体の差分確認**: IDE の Diff ビューで全体を通覧するよう促し、やり直したい箇所があれば手戻りに対応する。
 3. **コミット方式の選択（merge 時）とステージング**: merge の場合は、ステージング前に「通常の 1 コミット」か「履歴優先の 2 段コミット」かを人間へ確認する（採用は人間に委ね、AI が勝手に 2 段で確定しない）。
    - **通常（1 コミット／rebase／cherry-pick）**: 承認を得てから全ファイルをまとめて `git add <resolved-file-1> <resolved-file-2> ...` する。その後、`git diff --name-only --diff-filter=U` が空になったことを確認する。
-   - **merge で 2 段コミットを選んだ場合**: 先に通常 `git add` すると index の unmerged 状態が消え、スナップショットを復元できなくなる。通常のステージングは行わず、次の順で進める（`1natsu-auto-resolve-conflicts` 同梱時は `references/two-stage-commit.md` の詳細手順を参照してもよい）。
+   - **merge で 2 段コミットを選んだ場合**: 先に通常 `git add` すると index の unmerged 状態が消え、スナップショットを復元できなくなる。通常のステージングは行わず、次の順で進める。
      1. 対象一覧（`git diff --name-only --diff-filter=U`）を確定し、検証済みの解消後ファイルを `mktemp -d` の一意ディレクトリへ退避する。
      2. `git checkout --merge -- <file>` で index からマーカー入りの衝突原文を復元し、`git add` → `git commit --no-verify` で①スナップショットコミット（2 親）を作成する。
      3. 退避した解消後ファイルを書き戻して `git add` → 通常 `git commit` で②解消コミット（1 親）を作成し、一時ディレクトリを削除する。
