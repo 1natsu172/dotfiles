@@ -54,6 +54,7 @@ Brewfile.lock.json
 !.agents/skills/herdr/SKILL.md
 
 .gemini/*
+!.gemini/AGENTS.md
 !.gemini/config
 .gemini/config/*
 !.gemini/config/mcp_config.json
