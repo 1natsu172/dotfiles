@@ -1,13 +1,8 @@
 tap "aquaproj/aqua", trusted: true
 tap "distroav/tap", "https://github.com/DistroAV/homebrew-tap.git"
-tap "entireio/tap", trusted: true
 tap "github/gh", trusted: true
 tap "rjyo/moshi", trusted: true
 tap "sikarugir-app/sikarugir", "https://github.com/Sikarugir-App/homebrew-sikarugir", trusted: true
-# Static analysis and lint tool, for (ba)sh scripts
-brew "shellcheck"
-# Static checker for GitHub Actions workflow files
-brew "actionlint"
 # Declarative CLI Version manager
 brew "aqua"
 # Download with resuming and segmented downloading
@@ -74,6 +69,8 @@ brew "ncdu"
 brew "pinentry-mac"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
 # Autoformat shell script source code
 brew "shfmt"
 # Cross-shell prompt for astronauts
@@ -119,20 +116,25 @@ cask "distroav/distroav/distroav"
 cask "docker-desktop"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
-# CLI for Entire
-cask "entireio/tap/entire", trusted: true
 # Web browser
 cask "firefox@developer-edition"
 # Offline voice-to-text dictation app with AI enhancement
 cask "fluidvoice"
 # Screen colour temperature controller
 cask "flux-app"
+# IBM Plex Mono patched with Nerd Fonts developer icons
 cask "font-blex-mono-nerd-font"
+# Monospaced typeface for Latin and Cyrillic
 cask "font-ibm-plex-mono"
+# Neo-grotesque sans serif typeface for Japanese and Latin
 cask "font-ibm-plex-sans-jp"
+# Scotch Roman serif typeface for Latin and Cyrillic
 cask "font-ibm-plex-serif"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Five monospaced coding families with matching character widths
 cask "font-monaspace"
+# Monaspace patched with Nerd Fonts developer icons
 cask "font-monaspice-nerd-font"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
@@ -172,8 +174,6 @@ cask "openmtp"
 cask "orbstack"
 # Control your tools with a few keystrokes
 cask "raycast"
-# Plugin for AWS CLI to start and end sessions that connect to managed instances
-cask "session-manager-plugin"
 # Porting tool, to make Windows programs/games into native apps
 cask "sikarugir-app/sikarugir/sikarugir", trusted: true
 # Team communication and collaboration software
@@ -198,27 +198,17 @@ mas "Microsoft To Do", id: 1274495053
 mas "Numbers", id: 409203825
 mas "Pages", id: 409201541
 mas "WiFi Signal", id: 525912054
-vscode "anthropic.claude-code"
 vscode "astro-build.astro-vscode"
 vscode "biomejs.biome"
 vscode "bmalehorn.vscode-fish"
 vscode "bradlc.vscode-tailwindcss"
 vscode "cardinal90.multi-cursor-case-preserve"
-vscode "dbaeumer.vscode-eslint"
-vscode "denoland.vscode-deno"
-vscode "devsense.intelli-php-vscode"
-vscode "devsense.phptools-vscode"
-vscode "devsense.profiler-php-vscode"
 vscode "docker.docker"
 vscode "donjayamanne.githistory"
-vscode "dsznajder.es7-react-js-snippets"
 vscode "eamodio.gitlens"
 vscode "editorconfig.editorconfig"
-vscode "esbenp.prettier-vscode"
-vscode "expo.vscode-expo-tools"
 vscode "fill-labs.dependi"
 vscode "fwcd.kotlin"
-vscode "github.codespaces"
 vscode "github.remotehub"
 vscode "github.vscode-github-actions"
 vscode "github.vscode-pull-request-github"
@@ -234,7 +224,6 @@ vscode "mikestead.dotenv"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-azuretools.vscode-docker"
 vscode "ms-ceintl.vscode-language-pack-ja"
-vscode "ms-playwright.playwright"
 vscode "ms-python.debugpy"
 vscode "ms-python.python"
 vscode "ms-python.vscode-pylance"
@@ -249,7 +238,6 @@ vscode "ms-vscode.remote-explorer"
 vscode "ms-vscode.remote-repositories"
 vscode "ms-vsliveshare.vsliveshare"
 vscode "oxc.oxc-vscode"
-vscode "prisma.prisma"
 vscode "redhat.vscode-yaml"
 vscode "richie5um2.vscode-sort-json"
 vscode "romanpeshkov.vscode-text-tables"
@@ -266,6 +254,10 @@ vscode "vadimcn.vscode-lldb"
 vscode "vscode-icons-team.vscode-icons"
 vscode "wasm-fmt.wasm-fmt"
 vscode "wesbos.theme-cobalt2"
-vscode "yzhang.markdown-all-in-one"
 go "cmd/go"
 go "cmd/gofmt"
+uv "bandit[sarif,toml]"
+uv "cfn-lint[sarif]"
+uv "checkov"
+uv "semgrep"
+uv "zizmor"
