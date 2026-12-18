@@ -1,5 +1,5 @@
 tap "aquaproj/aqua", trusted: true
-tap "distroav/tap", "https://github.com/DistroAV/homebrew-tap.git"
+tap "distroav/tap", trusted: true
 tap "github/gh", trusted: true
 tap "rjyo/moshi", trusted: true
 tap "sikarugir-app/sikarugir", "https://github.com/Sikarugir-App/homebrew-sikarugir", trusted: true
@@ -111,7 +111,8 @@ cask "datagrip"
 cask "dbngin"
 # Voice and text chat software
 cask "discord"
-cask "distroav/distroav/distroav"
+# NDI integration for OBS Studio
+cask "distroav/tap/distroav", trusted: true
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
 # Client for the Dropbox cloud storage service
