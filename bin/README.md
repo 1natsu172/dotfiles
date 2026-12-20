@@ -18,6 +18,8 @@ bin/
 ├── parallel-video-download        # → video-utils/ への symlink
 ├── setup-scripts/
 │   └── subtree-manager.sh         # Git subtree の設定駆動管理
+├── agy-utils/
+│   └── worktree-sandbox-hint.py   # Antigravity Worktree Sandbox の親 .git 権限漏れ検知（PostToolUse フック）
 ├── claude-utils/
 │   ├── debug-hook.sh              # Claude Code フックのデバッグ
 │   ├── mcp-auth-header.sh         # remote(HTTP) MCP の認証ヘッダ生成（headersHelper）
@@ -180,6 +182,12 @@ keychain 書き込みを拒否して `fatal: failed to store:` を毎回吐く�
 Streamable HTTP な remote MCP を `fnox proxy run --sandbox` 経由で stdio 起動するランチャー（Antigravity / Codex 向け）。本体は `node-scripts/src/mcp-stdio-http-bridge.ts`。
 
 設計判断・追加手順・障害時の回避は [docs/fnox-token-management.md](../docs/fnox-token-management.md) を参照。
+
+## Antigravity 関連ツール
+
+### agy-utils/worktree-sandbox-hint.py - Worktree Sandbox の `.git` 権限漏れ検知
+
+`.gemini/config/hooks.json` の `PostToolUse`（`matcher: "run_command"`）から呼ばれる。Worktree Mode + Terminal Sandbox で親リポジトリの `.git` が未許可のまま `git` が失敗したとき、ホスト側で親 `.git` の実体パスを解決し、コピペ用の `read_file(...)` 案内をツール出力末尾へ追記する。
 
 ## Claude Code 関連ツール
 
