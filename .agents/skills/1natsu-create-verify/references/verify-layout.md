@@ -19,11 +19,17 @@ description: <アプリ名>（<表面>）の実動作を検証するときに使
 # Verify <アプリ名>
 
 ## Launch
+
 ## Doctor
+
 ## Drive
+
 ## Evidence
+
 ## Cleanup
+
 ## Targets
+
 ## Sync commit
 ```
 
@@ -45,14 +51,18 @@ description: <アプリ名>（<表面>）の実動作を検証するときに使
 # <機能名>
 
 ## Sub-features
+
 - この機能に含まれる主要操作
 
 ## How to get to it (user POV)
+
 - ユーザー視点の到達手順と前提条件
 
 ## Driving it with <harness>
+
 - 実在コマンド・安定したハンドルによる駆動手順と観測すべき結果・副作用
 
 ## Gotchas
+
 - 前提不足や既知の注意点（通せない経路を緩めて隠さない）
 ```
