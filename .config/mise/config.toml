@@ -21,6 +21,10 @@ oxfmt = "latest"
 "pypi:awslabs/automated-security-helper" = { version = "3.8.1", python = "3.12" }
 gitleaks = "latest"
 arbitre = "latest"
+"npm:typescript" = "7.1.2"
+"npm:typescript-language-server" = "6.1.0"
+"npm:dev3000" = "0.0.193"
+"npm:ccstatusline" = "2.2.34"
 
 [settings]
 experimental = true

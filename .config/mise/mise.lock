@@ -743,6 +743,30 @@ url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
+[[tools."npm:ccstatusline"]]
+version = "2.2.34"
+aube = { path = "locks/npm-ccstatusline/2.2.34", digest = "sha256:ea50513f6efaac9c306764bc2d4dea2f3f38268a74d6dc304550afb887794b59" }
+backend = "npm:ccstatusline"
+specifiers = ["2.2.34"]
+
+[[tools."npm:dev3000"]]
+version = "0.0.193"
+aube = { path = "locks/npm-dev3000/0.0.193", digest = "sha256:b6dd631c739c80cbbe2a8018895ebfae3c12731a512b01611729ce4a2f439290" }
+backend = "npm:dev3000"
+specifiers = ["0.0.193"]
+
+[[tools."npm:typescript"]]
+version = "7.1.2"
+aube = { path = "locks/npm-typescript/7.1.2", digest = "sha256:0b55d5da4fc13e60abde9157379855fd7f019bc1e00b5efe783bbf1bd64dd964" }
+backend = "npm:typescript"
+specifiers = ["7.1.2"]
+
+[[tools."npm:typescript-language-server"]]
+version = "6.1.0"
+aube = { path = "locks/npm-typescript-language-server/6.1.0", digest = "sha256:f86c7cfd9fe629ca833f239e754750b6d0cf1dd9524941638366bcaca28b85fe" }
+backend = "npm:typescript-language-server"
+specifiers = ["6.1.0"]
+
 [[tools.oxfmt]]
 version = "0.83.0"
 aube = { path = "locks/oxfmt/0.83.0", digest = "sha256:1bc46e1d5ff8038ba265c18c8160d12397168d4f7ea6411f0ee5db32b7c1d3b9" }
