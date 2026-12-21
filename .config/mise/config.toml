@@ -86,8 +86,7 @@ VISUAL = "code"
 # what config.fish shows, and it never reaches processes not started from fish
 # (an agent's zsh gets PATH only by inheritance, which depends on the launcher).
 # Earlier entries win, and all of them land ahead of mise's own tool paths, so
-# keep directories that would shadow a mise-managed tool out of this list
-# (~/.bun/bin holds `bun install -g` output, not bun itself, so it is safe).
+# keep directories that would shadow a mise-managed tool out of this list.
 _.path = [
   "{{env.HOME}}/dotfiles/bin",
   "{{env.HOME}}/.local/bin",
@@ -96,7 +95,6 @@ _.path = [
   # managers, which holds here since _.path precedes mise's tool paths.
   "${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin",
   "{{env.HOME}}/.orbstack/bin",
-  "{{env.HOME}}/.bun/bin",
   # No ~/go/bin: mise points GOBIN at its own go install dir, and Go CLI tools
   # are managed through the `go:` backend in [tools] instead of `go install`.
   # Flipping `go.set_gobin = false` would send `go install` to ~/go/bin and make

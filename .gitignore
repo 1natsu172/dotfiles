@@ -65,13 +65,6 @@ Brewfile.lock.json
 # Codex: auth.json / sessions / sqlite 等は機械固有の state なので追跡しない
 .codex/*
 !.codex/AGENTS.md
-.bun/*
-!.bun/install/
-.bun/install/*
-!.bun/install/global/
-.bun/install/global/*
-!.bun/install/global/package.json
-!.bun/install/global/bun.lockb
 
 # APM dependencies
 .apm/apm_modules/

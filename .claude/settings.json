@@ -364,7 +364,7 @@
       "allowWrite": [
         "~/.gnupg",
         "~/.npm/_cacache",
-        "~/dotfiles/.bun/install/cache",
+        "~/.bun/install/cache",
         "~/.local/state/mise",
         "~/Library/Caches/mise"
       ],
