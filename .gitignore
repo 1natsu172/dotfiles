@@ -62,7 +62,7 @@ Brewfile.lock.json
 !.gemini/config/scripts
 !.gemini/config/rules
 
-# Codex: auth.json / sessions / sqlite 等は機械固有の state なので追跡しない
+# Codex: 実体は ~/.codex/ に置き、ここには AGENTS.md のみ配置（誤混入防止のため allowlist は維持）
 .codex/*
 !.codex/AGENTS.md
 

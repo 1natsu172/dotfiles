@@ -48,7 +48,7 @@
 | C. 改ざん防止 | `~/dotfiles/{.bashrc,.zshrc,.zshenv,.zprofile}` `~/dotfiles/.config/fish` gpg の conf | `Edit(...)`。sandbox の `denyWrite` にも並べる |
 | D. どこにあっても read も write も禁止 | `*.pem` `*.key` `id_rsa` など秘密鍵 | `Read(//**/X)` と `Edit(//**/X)` |
 | E. どこにあっても write を禁止 | `.env` `.env.*` `secrets/**` `*secret*` `*credential*` `*auth*.{json,toml,yaml,yml}` | `Edit(//**/X)` |
-| F. ツールの認証ファイル | `~/dotfiles/.codex/auth.json` `~/dotfiles/.config/{gh,op}` | E に加えて `Read(...)`。`sandbox.credentials.files` は使わない |
+| F. ツールの認証ファイル | `~/.codex/auth.json` `~/dotfiles/.config/{gh,op}` | E に加えて `Read(...)`。`sandbox.credentials.files` は使わない |
 
 - `~/.npmrc` は npm・pnpm・Bun が読み取るため read を許可する。Flatt の個人用トークンや `npm login` で追加された認証情報も sandbox 内から読める。registry のすり替えや `min-release-age` の削除を防ぐため write を禁止する。認証の更新は [fnox の運用手順](./fnox-token-management.md) を参照。
 - `.gitconfig` は公開している。alias や `core.sshCommand` の書き換えによるコード実行を防ぐため write を禁止する。
@@ -58,7 +58,7 @@
 
 ### dotfiles 管理下のパスは実体パスで deny する
 
-`~/.config` `~/.codex` `~/.claude` `~/.gemini` `~/.agents` は dotfiles へのディレクトリ symlink なので、配下の deny は `~/dotfiles/...` で書く（`D10`）。home に実体があるもの（`~/.ssh` など）は `~/...` のまま書く。両方の綴りを並べると、片方が効いていなくても気付けないので並べない。ファイル単体の symlink（`~/.gitconfig`）は `~/...` でも効くが、dotfiles 管理下は一律に実体パスで書く。
+`~/.config` `~/.claude` `~/.gemini` `~/.agents` は dotfiles へのディレクトリ symlink なので、配下の deny は `~/dotfiles/...` で書く（`D10`）。home に実体があるもの（`~/.ssh` など）や、実ディレクトリ運用へ移行済みの `~/.codex`（`AGENTS.md` のみ個別 symlink）は `~/...` のまま書く。両方の綴りを並べると、片方が効いていなくても気付けないので並べない。ファイル単体の symlink（`~/.gitconfig`）は `~/...` でも効くが、dotfiles 管理下は一律に実体パスで書く。
 
 ### settings のパス綴りを hook で検査する
 
@@ -83,7 +83,7 @@
 
 ### Codex
 
-`~/.codex` も dotfiles への symlink で、実体は cwd の中にあるので Bash から書ける。`~/.claude` のような harness の保護は無い。`auth.json` はクラス F。ディレクトリ全体は sandbox の `denyWrite` に置き、`hooks.json` の書き換えによる起動時のコード実行を防ぐ。Claude の file tool は sandbox を通らないので `AGENTS.md` は編集できる。
+`~/.codex` はホーム直下の実ディレクトリ（`AGENTS.md` のみ `~/dotfiles/.codex/AGENTS.md` への個別 symlink）。`~/.claude` のような harness の保護は無い。`auth.json` はクラス F（`Read(~/.codex/auth.json)`）。ディレクトリ全体は sandbox の `denyWrite`（`~/.codex`）に置き、`hooks.json` の書き換えによる起動時のコード実行を防ぐ。Claude の file tool は sandbox を通らないので `AGENTS.md` は編集できる。
 
 ## Bash コマンドの実行制御
 

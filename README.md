@@ -19,6 +19,8 @@ cd dotfiles
 bash install.sh
 ```
 
+`install.sh` はホーム直下の丸ごと symlink に加え、実ディレクトリ配下の個別 symlink（例: `~/.codex/AGENTS.md`）も管理する。リンクの更新・検証だけを行いたい場合（`bin/` への `chmod +x` や `bin/sync-npmrc` を動かさない）は `bash install.sh --links-only` を使う。
+
 ### Homebrew
 
 1. まずインストールする
