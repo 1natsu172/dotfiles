@@ -25,7 +25,7 @@
 | `D6` | 2026-07-12 | 2.1.207 | sandbox のファイル判定は symlink を解決した実体パスで行う。`allowWrite` に symlink 側の綴りを書いても効かないので、dotfiles 管理のパスは `~/dotfiles/...` で書く |
 | `D7` | 2026-07-22 | 2.1.216 | sandbox は keychain への書き込みを遮断する。git の `osxkeychain` helper は認証後の store で `fatal: failed to store: 100001` を出すが、認証は通っていて exit 0。helper が system と global の 2 箇所で設定されていると 2 行出る |
 | `D8` | 2026-06-18 | 未記録 | `autoAllowBashIfSandboxed` でも明示の `ask` は sandbox 内で発火する（`deny` > `ask` > auto-allow）。パイプの後段も単独で判定される。`sed` などの viewer を `ask` に置くと、ページングのたびに発火し、非対話の subagent は denied として扱う |
-| `D9` | 2026-07-27 | 2.1.220 | `Edit(...)` deny は sandbox の write 境界に反映され、Bash の書き込みも EPERM で止まる。sandbox の `denyWrite` が別途要るのは、パターンで書けないものや Claude の file tool には編集させたいもの（`~/dotfiles/.codex`）だけ |
+| `D9` | 2026-07-27 | 2.1.220 | `Edit(...)` deny は sandbox の write 境界に反映され、Bash の書き込みも EPERM で止まる。sandbox の `denyWrite` が別途要るのは、パターンで書けないものや Claude の file tool には編集させたいもの（`~/.codex`）だけ |
 | `D10` | 2026-07-27 | 2.1.220 | deny のパスが dir symlink を経由すると file tool にしか効かず、Bash と OS 層を素通りする。ファイル単体の symlink（`~/.gitconfig`）は解決される。実体パスで書けば 3 層すべてに効き、symlink 綴りのアクセスも止まる。upstream が直しても実体パスの記述は正しいまま残る |
 | `D11` | 2026-07-27 | 2.1.220 | `**/X` の deny は層によって効き方が違う。ファイル型（`**/.env`）は Bash にだけ効いて file tool を通し、ディレクトリ型（`**/secrets/**`）は file tool にだけ効いて Bash を通す。user settings の rule は `~/.claude` を起点に照合されるので、dotfiles を cwd にすると cwd と照合の起点が同じツリーに重なり、この食い違いを検出できない。`//**/X` なら file tool では全パターンが止まる |
 | `D12` | 2026-07-27 | 2.1.220 | deny が OS 層まで届くかは接頭辞で決まる。`//**/*.pem` や `~/dotfiles/.config/gh/**` は配下まで届く。`//**/secrets/**` のように接頭辞が wildcard だと、OS 層ではディレクトリの作成禁止までしか届かず、既存ディレクトリ配下への Bash の書き込みは通る |
