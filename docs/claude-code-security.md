@@ -58,7 +58,7 @@
 
 ### dotfiles 管理下のパスは実体パスで deny する
 
-`~/.config` `~/.claude` `~/.gemini` `~/.agents` は dotfiles へのディレクトリ symlink なので、配下の deny は `~/dotfiles/...` で書く（`D10`）。home に実体があるもの（`~/.ssh` など）や、実ディレクトリ運用へ移行済みの `~/.codex`（`AGENTS.md` のみ個別 symlink）は `~/...` のまま書く。両方の綴りを並べると、片方が効いていなくても気付けないので並べない。ファイル単体の symlink（`~/.gitconfig`）は `~/...` でも効くが、dotfiles 管理下は一律に実体パスで書く。
+`~/.config` `~/.claude` `~/.agents` は dotfiles へのディレクトリ symlink なので、配下の deny は `~/dotfiles/...` で書く（`D10`）。home に実体があるもの（`~/.ssh` など）や、実ディレクトリ運用へ移行済みの `~/.codex`・`~/.gemini`（設定ファイルのみ個別 symlink）は `~/...` のまま書く。両方の綴りを並べると、片方が効いていなくても気付けないので並べない。ファイル単体の symlink（`~/.gitconfig`）は `~/...` でも効くが、dotfiles 管理下は一律に実体パスで書く。
 
 ### settings のパス綴りを hook で検査する
 

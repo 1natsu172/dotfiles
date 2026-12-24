@@ -53,6 +53,7 @@ Brewfile.lock.json
 .agents/skills/herdr/*
 !.agents/skills/herdr/SKILL.md
 
+# Antigravity: 実体は ~/.gemini/ に置き、ここには追跡対象の設定ファイルのみ配置（誤混入防止のため allowlist は維持）
 .gemini/*
 !.gemini/AGENTS.md
 !.gemini/config

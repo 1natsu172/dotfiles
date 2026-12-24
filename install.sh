@@ -38,7 +38,7 @@ EXCLUDE_ROOT_LINKS=(
 	".vscode"
 	# 実ディレクトリ運用へ移行済み（個別リンクは NESTED_LINKS に定義）
 	".codex"
-	# Phase 2 で追加予定: ".gemini"
+	".gemini"
 	# Phase 3 で追加予定: ".claude"
 )
 
@@ -54,11 +54,11 @@ EXTRA_ROOT_LINKS=(
 NESTED_LINKS=(
 	# Codex (Phase 1)
 	".codex/AGENTS.md"
-	# Antigravity (Phase 2 で有効化予定)
-	# ".gemini/AGENTS.md"
-	# ".gemini/config/hooks.json"
-	# ".gemini/config/mcp_config.json"
-	# ".gemini/config/rules"
+	# Antigravity (Phase 2)
+	".gemini/AGENTS.md"
+	".gemini/config/hooks.json"
+	".gemini/config/mcp_config.json"
+	".gemini/config/rules"
 	# Claude Code (Phase 3 で有効化予定)
 	# ".claude/CLAUDE.md"
 	# ".claude/settings.json"
