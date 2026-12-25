@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+SPLASH_ROOT="/Applications/Splash.app/Contents/Resources/splash"
+if [ ! -x "$SPLASH_ROOT/python/bin/python3" ] || [ ! -f "$SPLASH_ROOT/install/launcher.py" ]; then
+	echo "splash: /Applications/Splash.app が見つかりません" >&2
+	exit 1
+fi
+
+export PYTHONDONTWRITEBYTECODE=1
+exec "$SPLASH_ROOT/python/bin/python3" -s -u "$SPLASH_ROOT/install/launcher.py" "$@"

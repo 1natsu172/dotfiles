@@ -14,6 +14,7 @@ bin/
 ├── sample-script.sh               # gwte 動作確認用サンプル
 ├── credential-helper.sh           # git の credential helper（sandbox 下の store を no-op 化）
 ├── sync-npmrc                     # ~/.npmrc の同期
+├── splash                         # Splash.app 同梱 CLI のラッパー
 ├── fnox-mcp-bridge                # remote(HTTP) MCP を `fnox proxy run` 経由で stdio 起動するランチャー
 ├── parallel-video-download        # → video-utils/ への symlink
 ├── setup-scripts/
@@ -61,6 +62,7 @@ macOS 同梱の `/bin/bash` は 3.2 固定なので、Brewfile で bash 5 を入
 
 - `claude-utils/` 配下・`fnox-mcp-bridge`: AI エージェント（Claude Code / Antigravity / Codex）の hooks・`headersHelper`・MCP ランチャー。設定ファイルから絶対パスで起動されるため、PATH は呼び出し元プロセス次第になる。GUI から起動された場合は `/usr/bin:/bin` だけになり `/bin/bash` に落ちる
 - `credential-helper.sh`: git が呼ぶ。`#!/bin/sh` で POSIX の範囲に留める
+- `splash`: Splash.app 同梱の Python / `launcher.py` を `exec` する薄いラッパー。`#!/bin/sh` で POSIX の範囲に留める
 - `sync-npmrc` と repo ルートの `install.sh`: README のセットアップ手順で
   `brew bundle` より前に走る。新規マシンではまだ bash 5 が存在しない
 - `sample-script.sh` と `difiti`: bash 4 以降の機能を使わないので、要求を上げる理由がない
@@ -226,6 +228,18 @@ remote(HTTP) MCP の認証ヘッダを接続時に動的生成する汎用 helpe
 fnox の `mcp` profile から secret を 1 本だけ live fetch し `{"<header>":"<scheme><token>"}` を stdout に出す。
 どのサーバがどの secret を使うかは `.mcp.json` 側に引数で併記する。背景・profile 分離の理由は
 [docs/fnox-token-management.md](../docs/fnox-token-management.md)「remote(HTTP) MCP へのトークン注入」を参照。
+
+### splash - Splash.app 同梱 CLI のラッパー
+
+DMG や `splash-app` Cask で導入した `/Applications/Splash.app` に同梱される `splash` CLI を呼び出すラッパー。Homebrew Formula（`incoai/tap/splash`）を別途入れるとランタイム一式が重複する（App 側だけで約 386MB）ため、`libexec` を持つ Formula のラッパーと同じ形で App 内を参照する。
+
+```bash
+splash --version
+splash --help
+```
+
+- `PYTHONDONTWRITEBYTECODE=1` を付けて起動し、署名済み `.app` バンドル内に `__pycache__` を作らない
+- `/Applications/Splash.app` が未導入の環境ではエラーを出して終了する
 
 ## 動画ツール
 
