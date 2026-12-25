@@ -1,10 +1,10 @@
 ---
 name: 1natsu-auto-resolve-conflicts
-description: 履歴と意図を読み、Git コンフリクトの解消から検証・完了処理（コミットや --continue 等）まで自律的に進める。merge / rebase / cherry-pick / stash pop で起きた衝突や、stale な PR の base 追従による衝突を解消するときに使う。両側の機能を落とさず安全に統合し、推測で確定できない箇所や解消範囲を超える問題だけ人間に判断を仰ぐ。1 ファイルずつ人間の承認を得て対話で進めたい依頼では使わない。
+description: 履歴と意図を読み、Git コンフリクトの解消から検証・完了処理（コミットや --continue 等）まで自律的に進める。merge / rebase / cherry-pick / stash pop で起きた衝突や、stale な PR の base 追従による衝突を解消するときに使う。両側の機能を落とさず安全に統合し、推測で確定できない箇所や解消範囲を超える問題だけ人間に判断を仰ぐ。
 license: MIT
 metadata:
   author: 1natsu
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Auto Resolve Conflicts
