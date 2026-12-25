@@ -32,3 +32,6 @@ FLATT_NPM_TOKEN = { provider = "op_personal_develop", value = "op://personal-dev
 [profiles.mcp.secrets]
 # GitHub Copilot remote MCP の PAT。get専用・exec では注入されない
 GITHUB_MCP_TOKEN = { provider = "op_personal_develop", value = "op://personal-develop/GitHub MCP server token/token", env = false }
+
+[profiles.ai.secrets]
+SPLASH_LOCAL_SERVER = { provider = "op_personal_develop", value = "op://personal-develop/splash local llm server/password" }
