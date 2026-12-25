@@ -34,7 +34,7 @@ while IFS= read -r f; do
 		continue
 	fi
 
-	if head -n 1 "$f" | grep -qE '^#!(/usr/bin/env +|.*/)(bash|sh)( |$)'; then
+	if grep -qE '^#!(/usr/bin/env +|.*/)(bash|sh)( |$)' <<<"$(head -n 1 "$f")"; then
 		targets="${targets}${f}
 "
 	else

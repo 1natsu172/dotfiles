@@ -171,7 +171,7 @@ Category: $category" 2>&1); then
 		echo "$pull_output"
 
 		# Check if subtree was actually updated
-		if echo "$pull_output" | grep -q "Subtree is already at commit"; then
+		if grep -q "Subtree is already at commit" <<<"$pull_output"; then
 			echo "$(tput setaf 3)No updates available for $config_key. Already up to date. ✔︎$(tput sgr0)"
 		else
 			echo "$(tput setaf 2)Successfully updated $config_key. ✔︎$(tput sgr0)"
