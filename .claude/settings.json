@@ -113,7 +113,6 @@
   "model": "opus[1m]",
   "enableAllProjectMcpServers": false,
   "enabledMcpjsonServers": [
-    "context7",
     "github-pull-requests",
     "github-issues-readonly",
     "github-repos-readonly",
