@@ -25,7 +25,7 @@ watch-pr.mts [--once | --watch] [--pr <number>] [-R|--repo <[HOST/]OWNER/REPO>]
 | `--watch`                        | `true`（省略時）             | 終端イベントまで監視ループを実行する。`--once` と併用不可。                                                                |
 | `--pr <number>`                  | 省略（現在ブランチから推論） | 正の整数（先頭 `#` 許容）。                                                                                                |
 | `-R, --repo <[HOST/]OWNER/REPO>` | 省略                         | 2 または 3 セグメント、先頭 `-`・空白・`.`/`..` セグメント不可。指定時は `--pr` 必須。                                     |
-| `--interval <seconds>`           | `60`                         | 正の有限数（`> 0`、上限 `MAX_DURATION_SECONDS`）。ポーリング間隔。                                                         |
+| `--interval <seconds>`           | `120`                        | 正の有限数（`> 0`、上限 `MAX_DURATION_SECONDS`）。ポーリング間隔。                                                         |
 | `--timeout <seconds>`            | `0`                          | 0 以上の有限数（`>= 0`、上限 `MAX_DURATION_SECONDS`）。`0` は無制限。                                                      |
 | `--max-query-errors <count>`     | `5`                          | 正の整数（`>= 1`）。`--watch` での連続一時エラー上限。                                                                     |
 | `--allow-draft`                  | `false`                      | `--once` と `--watch` の両方で `Draft PR` を `eligibility:draft` 停止の対象外にする。                                      |
@@ -127,10 +127,11 @@ watch-pr.mts [--once | --watch] [--pr <number>] [-R|--repo <[HOST/]OWNER/REPO>]
 - **単調時計と共有デッドライン**: 時刻計測は `performance.now()` を使う。`--timeout > 0` 時は開始時刻から単一の `deadlineMs` を算出し、プロバイダ呼び出し（`min(30_000, remainingMs)` 制限）と待機スリープで共有する。
 - **32-bit `setTimeout` 分割**: `sleepMs` は `MAX_TIMEOUT_MS`（`2_147_483_647` ms）単位で分割待機し、長時間指定時の即発火を防ぐ。
 - **コンテキスト固定とキャッシュ**: `--watch` では初回 `pullRequest` 成功時にターゲットを `{ kind: "context", context }` へ固定し、別 PR への乗り移りを防ぐ。`viewerLogin` もホスト単位でウォッチループ内にキャッシュする。
+- **監視間隔**: 初回はすぐに取得し、待機判定のたびに `interval` 秒待つ。重複出力を省いた回も期限を確認し、期限内なら監視を続ける。
 - **失敗時の挙動**:
   - `--once`: 一時エラーでもリトライせず即座に `ERROR`（終了コード `7`, `failures: 1`）を返す。
   - `--watch` 恒久エラー（`!failure.retryable`）: 即座に `ERROR`（終了コード `7`）を返す。
-  - `--watch` 一時エラー: 期限超過なら `TIMEOUT`（終了コード `5`, `failure` 付き）、`failures >= maxQueryErrors` なら `RETRY` を出さず `ERROR`（終了コード `7`）を返す。それ以外は `RETRY` を出力し、`min(max(interval, 60) * 2^(failures - 1), 300)` 秒（残りデッドラインで上限切り詰め）待機後に再試行する。成功で `failures` を `0` へ戻す。
+  - `--watch` 一時エラー: 期限超過なら `TIMEOUT`（終了コード `5`, `failure` 付き）、`failures >= maxQueryErrors` なら `RETRY` を出さず `ERROR`（終了コード `7`）を返す。それ以外は `RETRY` を出力し、`min(max(interval, 60) * 2^(failures - 1), 300)` 秒（残りデッドラインで上限切り詰め）待機後に再試行する。既定の再試行間隔は 120、240、300、300 秒。成功で `failures` を `0` へ戻す。
 
 ## 7. `schemaVersion: 2` JSON / NDJSON 出力契約
 
@@ -147,6 +148,8 @@ watch-pr.mts [--once | --watch] [--pr <number>] [-R|--repo <[HOST/]OWNER/REPO>]
   "exitCode": 0
 }
 ```
+
+同一の `--watch` 実行内で `pr` と `reasons` が同じ `WAITING` が連続した場合、NDJSON と `--pretty` の両方で最初の 1 件だけを出力する。`RETRY` は毎回出力し、復旧直後の `WAITING` も出力する。終端イベントは省略しない。`sequence` は出力イベントに対して 1 から連番を振る。
 
 - **進捗イベント（`terminal: false`, `mode: "watch"`, `exitCode` なし）**:
   - `WAITING`: `pr`（`PrContext`）, `reasons`（非空 `WaitingReason[]`）

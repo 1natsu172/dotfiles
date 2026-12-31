@@ -75,15 +75,15 @@
       "updatedAt": "2026-12-20T21:44:14.025Z"
     },
     "1natsu-pr-steward": {
-      "commit": "38a1b522f1ea806e99740f2a6a9265c2167ed1f1",
+      "commit": "95d3b5ae8eda0332c745117fa5597292be0fd7a1",
       "installedAt": "2026-12-17T17:26:44.969Z",
       "pluginName": "1natsu-ship",
-      "skillFolderHash": "3288ba926d9c6588b050cc3b863aff52c4d7eb71",
+      "skillFolderHash": "8586d0e7f16227cbd55463868d4b4e2f9a2903c1",
       "skillPath": "skills/1natsu-pr-steward/SKILL.md",
       "source": "1natsu-vacation/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/1natsu-vacation/agent-skills.git",
-      "updatedAt": "2026-12-20T21:44:14.026Z"
+      "updatedAt": "2026-12-31T00:10:02.608Z"
     },
     "1natsu-refactor-prose": {
       "commit": "56692f5e4ad54beb052e72458e89e5f61bb497e5",

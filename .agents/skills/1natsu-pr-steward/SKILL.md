@@ -4,7 +4,7 @@ description: 作成済みの GitHub PR（Open PR / Draft PR）を自律的に見
 license: MIT
 metadata:
   author: 1natsu
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # PR Steward
@@ -36,7 +36,8 @@ metadata:
 
 - `check` と `once` では `--once`、`watch` では `--watch`（既定の `--timeout 0` 無制限）を使う。
 - 明示指示なしに `Draft PR` を `Open PR` へ切り替えない。
-- 環境が対応していれば `--watch` はバックグラウンドで実行する。コマンドの環境タイムアウトで中断し終端イベント（`terminal: true`）が出ていない場合は、失敗扱いにせず `--watch` を再実行して監視を続ける。
+- 環境が対応していれば `--watch` はバックグラウンドで実行する。同じ `WAITING` が続く間は出力がないため、プロセスが動いている限り再起動せず終端イベントを待つ。
+- 環境タイムアウトで中断し、終端イベント（`terminal: true`）が出ていない場合は `--watch` を再実行する。ただし、「プロセスの最終イベントが `RETRY`」または「起動から中断まで出力なし」に該当する中断が 3 回連続したら、再実行せず理由を添えて `NEEDS_HUMAN` で停止する。
 
 `check` は取得結果を修正せずそのまま報告する。`once` と `watch` では、`ACTION_REQUIRED` のときだけブロッカー解消と `git push` へ進み、それ以外の結果では手を動かさず理由を添えて報告して終える。`watch` は修正 push 後に再び `--watch` で結果を待ち、終了判定に至るまで続ける。
 

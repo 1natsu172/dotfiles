@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import type * as T from "./types.mts";
 import {
   DEFAULT_QUERY_TIMEOUT_MS,
@@ -564,6 +565,8 @@ export async function runWatch(args: {
       : null;
   let currentTarget = args.target;
   let lastContext: T.PrContext | undefined;
+  let lastWaiting:
+    { pr: T.PrContext; reasons: T.NonEmpty<T.WaitingReason> } | undefined;
   let failures = 0;
   const cachedViewerByHost = new Map<string, string | null>();
   const resolveViewerLogin = async (
@@ -640,6 +643,7 @@ export async function runWatch(args: {
       const rem = remainingMs();
       const retryInSeconds =
         rem === null ? rawRetrySeconds : Math.min(rawRetrySeconds, rem / 1_000);
+      lastWaiting = undefined;
       args.emit(
         stamp({
           kind: "RETRY",
@@ -667,14 +671,11 @@ export async function runWatch(args: {
     if (evaluation.outcome !== "WAITING") {
       return stamp(toTerminalPayload(evaluation));
     }
-    args.emit(
-      stamp({
-        kind: "WAITING",
-        terminal: false,
-        pr: evaluation.pr.context,
-        reasons: evaluation.reasons,
-      }),
-    );
+    const waiting = { pr: evaluation.pr.context, reasons: evaluation.reasons };
+    if (!isDeepStrictEqual(lastWaiting, waiting)) {
+      args.emit(stamp({ kind: "WAITING", terminal: false, ...waiting }));
+      lastWaiting = waiting;
+    }
     if (deadlineExpired()) {
       return stamp({
         kind: "TIMEOUT",

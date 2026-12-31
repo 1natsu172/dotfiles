@@ -5,6 +5,7 @@ import { renderJson, renderPretty } from "./render.mts";
 import type * as T from "./types.mts";
 import { parsePrNumber } from "./types.mts";
 
+const DEFAULT_INTERVAL_SECONDS = 120;
 export const MAX_TIMEOUT_MS = 2_147_483_647;
 export const MAX_DURATION_SECONDS = Math.floor(Number.MAX_SAFE_INTEGER / 1_000);
 
@@ -16,10 +17,10 @@ Watch a single PR and emit structured JSON (NDJSON while watching) or --pretty t
 
 Options:
   --once                         Evaluate once and exit with the verdict exit code
-  --watch                        Poll until a terminal verdict (default)
+  --watch                        Poll until a terminal verdict (default); omit repeated WAITING events
   --pr <number>                  Pull request number (leading # allowed)
   -R, --repo <[HOST/]OWNER/REPO> Target repository (requires --pr)
-  --interval <seconds>           Poll interval in seconds (default: 60)
+  --interval <seconds>           Poll interval in seconds (default: ${DEFAULT_INTERVAL_SECONDS})
   --timeout <seconds>            Deadline in seconds; 0 disables it (default: 0)
   --max-query-errors <count>     Consecutive transient query-error limit (default: 5)
   --allow-draft                  Allow draft PRs without stopping on eligibility:draft in --once and --watch
@@ -152,7 +153,7 @@ export function parseCliArgs(argv: readonly string[]): ParseResult {
                 true,
                 MAX_DURATION_SECONDS,
               )
-            : 60,
+            : DEFAULT_INTERVAL_SECONDS,
         timeout:
           typeof v.timeout === "string"
             ? parseFiniteNumber(
